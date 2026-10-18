@@ -49,56 +49,60 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ─── 4. FAÇADE YOUTUBE (AVEC API POUR BLOQUER LES SOUS-TITRES) ──
+// ─── 4. FAÇADE YOUTUBE (AVEC API POUR BLOQUER LES SOUS-TITRES) ──
 
-// Charger le script d'API YouTube en arrière-plan
-if (!window.YT) {
-    var tag = document.createElement('script');
-    tag.src = "https://www.youtube.com/iframe_api";
-    var firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-}
+    // Charger le script d'API YouTube en arrière-plan
+    if (!window.YT) {
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    }
 
-var mainFacade = document.querySelector('.youtube-facade');
-if (mainFacade) {
-    mainFacade.addEventListener('click', function () {
-        var videoId = this.getAttribute('data-id');
-        if (videoId && !this.querySelector('iframe')) {
-            
-            // Créer le conteneur de l'iframe
-            var playerContainer = document.createElement('div');
-            playerContainer.id = 'yt-player-container';
-            this.innerHTML = '';
-            this.appendChild(playerContainer);
+    // Sélectionner TOUTES les façades au lieu d'une seule
+    var facades = document.querySelectorAll('.youtube-facade');
 
-            // Initialiser le lecteur via l'API
-            new YT.Player('yt-player-container', {
-                videoId: videoId,
-                host: 'https://www.youtube-nocookie.com',
-                playerVars: {
-                    'autoplay': 1,
-                    'rel': 0,
-                    'cc_load_policy': 0, // Désactive l'affichage par défaut
-                    'hl': 'fr'
-                },
-                events: {
-                    'onReady': function (event) {
-                        var player = event.target;
-                        player.playVideo();
-                        
-                        // Force la désactivation de la piste de sous-titres dès la lecture
-                        try {
-                            player.unloadModule('captions');  // Désactive le module de sous-titres
-                            player.setOption('captions', 'track', {}); // Écrase la piste active
-                        } catch (e) {
-                            // Sécurité au cas où le module n'est pas encore chargé
+    facades.forEach(function (facade, index) {
+        facade.addEventListener('click', function () {
+            var videoId = this.getAttribute('data-id');
+            if (videoId && !this.querySelector('iframe')) {
+                
+                // Créer un ID unique pour chaque lecteur (ex: yt-player-container-0, yt-player-container-1)
+                var containerId = 'yt-player-container-' + index;
+                var playerContainer = document.createElement('div');
+                playerContainer.id = containerId;
+                
+                this.innerHTML = '';
+                this.appendChild(playerContainer);
+
+                // Initialiser le lecteur via l'API YouTube
+                new YT.Player(containerId, {
+                    videoId: videoId,
+                    host: 'https://www.youtube-nocookie.com',
+                    playerVars: {
+                        'autoplay': 1,
+                        'rel': 0,
+                        'cc_load_policy': 0, // Désactive l'affichage par défaut des sous-titres
+                        'hl': 'fr'
+                    },
+                    events: {
+                        'onReady': function (event) {
+                            var player = event.target;
+                            player.playVideo();
+                            
+                            // Force la désactivation de la piste de sous-titres dès la lecture
+                            try {
+                                player.unloadModule('captions');
+                                player.setOption('captions', 'track', {});
+                            } catch (e) {
+                                // Sécurité si le module n'est pas chargé
+                            }
                         }
                     }
-                }
-            });
-        }
+                });
+            }
+        });
     });
-}
 
     // ─── 5. GALERIE PHOTOS ───
     var photoThumbLinks = document.querySelectorAll('.photo-thumb-link');
