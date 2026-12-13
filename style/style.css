@@ -320,24 +320,20 @@ a:hover {
 }
 
 .player .controls {
+    position: relative;
     width: 100%;
     display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.player .transport {
-    display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
 }
 
 .player .control {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -348,8 +344,8 @@ a:hover {
 }
 
 .player .control svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     fill: currentColor;
 }
 
@@ -363,15 +359,15 @@ a:hover {
 }
 
 .player .control-play {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     background-color: var(--rose);
     color: var(--noir);
 }
 
 .player .control-play svg {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
 }
 
 .player .control-play:hover:not(:disabled) {
@@ -396,13 +392,21 @@ a:hover {
 }
 
 .player .player-time {
-    margin-left: auto;
-    font-size: 0.9rem;
+    flex: 0 0 auto;
+    margin-left: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
     color: var(--gris-clair);
     font-variant-numeric: tabular-nums;
 }
 
 /* Barres de position et de volume : fond gris, partie jouée en rose (--fill est réglé par js/player.js) */
+.player .player-seek {
+    margin: 0 4px;
+    flex: 1 1 0;
+    min-width: 40px;
+}
+
 .player .player-range {
     --fill: 0%;
     -webkit-appearance: none;
@@ -450,14 +454,78 @@ a:hover {
     background: var(--rose);
 }
 
+/* Volume : le curseur apparaît au survol ou au focus du bouton haut-parleur */
 .player .player-volume {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    position: relative;
+    flex: 0 0 auto;
 }
 
-.player .player-volume .player-range {
+.player .volume-popover {
+    position: absolute;
+    right: -6px;
+    bottom: 100%;
+    padding: 0 0 8px;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+.player .volume-popover .player-range {
+    display: block;
     width: 110px;
+    padding: 0 12px;
+    box-sizing: content-box;
+    background-color: var(--noir);
+    border: 1px solid #333;
+    border-radius: 6px;
+    height: 32px;
+}
+
+.player .player-volume:hover .volume-popover,
+.player .player-volume:focus-within .volume-popover {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+/* Menu "..." : un panneau avec le téléchargement */
+.player .player-menu {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.player .menu-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 5;
+    min-width: 190px;
+    padding: 4px;
+    background-color: var(--noir);
+    border: 1px solid #333;
+    border-radius: 6px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.player .menu-panel a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    color: var(--blanc);
+    white-space: nowrap;
+}
+
+.player .menu-panel a:hover {
+    background-color: rgba(255, 0, 140, 0.15);
+    color: var(--rose);
+    opacity: 1;
+}
+
+.player .menu-panel a:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: -2px;
 }
 
 .player .control .icon-waves {
@@ -466,6 +534,13 @@ a:hover {
 
 .player .control.is-muted .icon-waves {
     display: none;
+}
+
+/* Écran très étroit : on garde la durée écoulée seule pour laisser de la place à la barre de position */
+@media (max-width: 400px) {
+    .player .player-time-total {
+        display: none;
+    }
 }
 
 /* Sur téléphone, le volume se règle avec les boutons de l'appareil */

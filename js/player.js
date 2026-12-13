@@ -38,8 +38,14 @@
         return Math.floor(whole / 60) + ':' + (rest < 10 ? '0' : '') + rest;
     }
 
+    // Nom du fichier téléchargé : "Rosacanine - Réponds-moi.mp3" (sans les caractères interdits dans un nom de fichier)
+    function downloadName(title) {
+        return 'Rosacanine - ' + title.replace(/[\\/:*?"<>|]/g, '').trim() + '.mp3';
+    }
+
     if (typeof module !== 'undefined') {
         module.exports = {
+            downloadName: downloadName,
             isValidAlbum: isValidAlbum,
             pickAlbum: pickAlbum,
             formatTrackNumber: formatTrackNumber,
@@ -68,6 +74,9 @@
         var totalTime = byId('player-total');
         var muteButton = byId('player-mute');
         var volume = byId('player-volume');
+        var menuButton = byId('player-menu-button');
+        var menuPanel = byId('player-menu-panel');
+        var downloadLink = byId('player-download');
         if (!cover || !audio || !list || !playButton || !seek) return;
 
         cover.src = album.cover;
@@ -96,6 +105,8 @@
             setFill(seek);
             currentTime.textContent = '0:00';
             totalTime.textContent = '0:00';
+            downloadLink.href = album.tracks[index].file;
+            downloadLink.setAttribute('download', downloadName(album.tracks[index].title));
             updateMediaSession();
             if (shouldPlay) play();
         }
@@ -176,6 +187,25 @@
         muteButton.addEventListener('click', function () { audio.muted = !audio.muted; });
         audio.addEventListener('volumechange', showVolume);
         showVolume();
+
+        // Menu "..." : télécharger le morceau en cours
+        function closeMenu(returnFocus) {
+            menuPanel.hidden = true;
+            menuButton.setAttribute('aria-expanded', 'false');
+            if (returnFocus) menuButton.focus();
+        }
+        menuButton.addEventListener('click', function () {
+            var willOpen = menuPanel.hidden;
+            menuPanel.hidden = !willOpen;
+            menuButton.setAttribute('aria-expanded', String(willOpen));
+        });
+        downloadLink.addEventListener('click', function () { closeMenu(false); });
+        document.addEventListener('click', function (event) {
+            if (!menuPanel.hidden && !event.target.closest('.player-menu')) closeMenu(false);
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && !menuPanel.hidden) closeMenu(true);
+        });
 
         // Commandes de l'écran de verrouillage et du casque (quand le navigateur les propose)
         function updateMediaSession() {

@@ -74,7 +74,7 @@ test('content/bio.json contient les trois blocs de texte', () => {
 });
 
 // ─── Lecteur : content/player.json ───
-const { isValidAlbum, pickAlbum, formatTrackNumber, formatTime } = require('../js/player.js');
+const { isValidAlbum, pickAlbum, formatTrackNumber, formatTime, downloadName } = require('../js/player.js');
 const player = JSON.parse(fs.readFileSync(path.join(root, 'content/player.json'), 'utf8'));
 
 test('chaque album du lecteur est valide', () => {
@@ -116,6 +116,11 @@ test('affichage du temps de lecture', () => {
     assert.strictEqual(formatTime(600), '10:00');
     assert.strictEqual(formatTime(NaN), '0:00');
     assert.strictEqual(formatTime(Infinity), '0:00');
+});
+
+test('nom du fichier téléchargé', () => {
+    assert.strictEqual(downloadName('Réponds-moi'), 'Rosacanine - Réponds-moi.mp3');
+    assert.strictEqual(downloadName('A/B: "test"?'), 'Rosacanine - AB test.mp3');
 });
 
 // ─── Typographie : tiret simple uniquement ───
