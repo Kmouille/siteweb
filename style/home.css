@@ -66,7 +66,8 @@ a:hover {
     justify-content: center;
 }
 
-.hero-social a {
+.hero-social a,
+.lien-music a {
     width: 38px;
     height: 38px;
     display: flex;
@@ -74,7 +75,8 @@ a:hover {
     transition: transform 0.2s, opacity 0.3s;
 }
 
-.hero-social a:hover {
+.hero-social a:hover,
+.lien-music a:hover {
     transform: scale(1.2);
     opacity: 0.8;
 }
@@ -106,7 +108,6 @@ a:hover {
 
 /* FIXATION DU LECTEUR EN STICKY */
 .sticky-player {
-    position: -webkit-sticky;
     position: sticky;
     top: 200px;
 }
@@ -114,40 +115,21 @@ a:hover {
 /* ═══════════════════════════════════════════
    TITRES & TYPOGRAPHIE
    ═══════════════════════════════════════════ */
-.titre {
+.titre,
+.titre2 {
+    display: flex;
+    align-items: center;
     font-size: 2rem;
-    font-weight: 200;
     text-transform: uppercase;
     color: var(--rose);
     margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--rose);
 }
 
 .titre2 {
-    font-size: 2rem;
-    font-weight: 200;
-    text-transform: uppercase;
-    color: var(--rose);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
     justify-content: center;
     gap: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--rose);
-}
-
-.titre3 {
-    font-size: 1.6rem;
-    font-weight: 200;
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 20px;
-    color: var(--rose); 
 }
 
 .accent {
@@ -257,7 +239,6 @@ a:hover {
     font-size: 1.2rem;
     line-height: 1.7;
     margin-bottom: 15px;
-    color: var(--blanc);
 }
 
 .bio-suite {
@@ -289,7 +270,7 @@ a:hover {
     width: 100%;
     height: auto;
     border-radius: 4px;
-    box-shadow: 0 8px 25px rgba(255, 0, 140, 0.2);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--rose) 20%, transparent);
 }
 
 /* Commandes du lecteur : l'élément <audio> reste caché, js/player.js pilote ces boutons */
@@ -489,7 +470,7 @@ a:hover {
 }
 
 .player .menu-panel a:hover {
-    background-color: rgba(255, 0, 140, 0.15);
+    background-color: color-mix(in srgb, var(--rose) 15%, transparent);
     color: var(--rose);
     opacity: 1;
 }
@@ -552,13 +533,13 @@ a:hover {
 }
 
 .player .tracklist li:hover {
-    background-color: rgba(255, 0, 140, 0.1);
+    background-color: color-mix(in srgb, var(--rose) 10%, transparent);
 }
 
 .player .tracklist li.active {
     color: var(--rose);
     font-weight: 600;
-    background-color: rgba(255, 0, 140, 0.15);
+    background-color: color-mix(in srgb, var(--rose) 15%, transparent);
     border-left: 3px solid var(--rose);
 }
 
@@ -566,19 +547,6 @@ a:hover {
     display: flex;
     margin-top: 30px;
     justify-content: center;
-}
-
-.lien-music a {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    transition: transform 0.2s, opacity 0.3s;
-}
-
-.lien-music a:hover {
-    transform: scale(1.2);
-    opacity: 0.8;
 }
 
 /* ═══════════════════════════════════════════
@@ -630,79 +598,55 @@ a:hover {
 
 /* ═══════════════════════════════════════════
    CONCERTS
+   Téléphone : une ligne par concert (la ville est tronquée si besoin).
+   Ordinateur (plus de 600 px) : tableau aux colonnes alignées.
    ═══════════════════════════════════════════ */
 #concerts-avenir,
 #concerts-passes {
     width: 100%;
-    max-width: 650px;
-    margin: 0 auto;
-}
-
-.concerts {
-    width: 100%;
-    max-width: 650px;
-    margin: 0 auto;
 }
 
 .concert {
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 15px;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px 4px;
     border-bottom: 1px solid var(--bordure);
+    font-size: 0.85rem;
     transition: background-color 0.2s;
 }
 
 .concert:hover {
-    background-color: rgba(255, 0, 140, 0.04);
+    background-color: color-mix(in srgb, var(--rose) 4%, transparent);
 }
 
 .concert time {
     flex: 0 0 auto;
     font-weight: 400;
-    font-size: 1.2rem;
     text-transform: uppercase;
-    color: var(--blanc);
-    text-align: left;
     white-space: nowrap;
 }
 
 .concert .lieu {
-    flex: 1;
-    font-size: 1.2rem;
-    color: var(--blanc);
-    text-align: center;
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.concert .ville {
+    flex: 0 1 auto;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-.concert .ville {
-    flex: 0 0 auto;
-    font-size: 1.2rem;
-    color: var(--blanc);
-    text-align: right;
-    white-space: nowrap;
-}
-
-.concert .sep {
-    display: inline-block;
-    vertical-align: middle;
-}
-
 .sep-icon {
-    width: 20px;
-    height: 20px;
-    margin: 0px 2px;
     flex: 0 0 auto;
-    display: inline-block;
-    vertical-align: middle;
+    width: 12px;
+    height: 12px;
 }
 
-/* Bureau : les concerts forment un tableau, colonnes alignées d'une ligne à l'autre */
 @media (min-width: 601px) {
     /* Largeurs minimales identiques pour "à venir" et "passés" : les deux listes restent alignées entre elles */
     #concerts-avenir,
@@ -710,6 +654,7 @@ a:hover {
         display: grid;
         grid-template-columns: minmax(13rem, auto) auto minmax(0, 1fr) auto minmax(14rem, auto);
         max-width: 860px;
+        margin: 0 auto;
     }
 
     .concert {
@@ -717,11 +662,19 @@ a:hover {
         grid-column: 1 / -1;
         grid-template-columns: subgrid;
         column-gap: 10px;
+        padding: 12px 15px;
+        font-size: 1.2rem;
     }
 
-    .concert .lieu,
-    .concert .ville {
-        text-align: left;
+    .concert .lieu {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sep-icon {
+        width: 20px;
+        height: 20px;
+        margin: 0 2px;
     }
 }
 
@@ -790,87 +743,6 @@ a:hover {
    RESPONSIVE MOBILE (<= 600px)
    ═══════════════════════════════════════════ */
 @media (max-width: 600px) {
-
-    .header-logo img {
-        height: 50px;
-        margin-bottom: 20px;
-    }
-        
-    .hero-social a {
-        width: 30px;
-        height: 30px;
-    }
-
-    .hero-social {
-        gap: 15px;
-        margin-bottom: 0;
-    }
-
-    .titre {
-        font-size: 1.7rem;
-        gap: 12px;
-    }
-    
-    .titre2 {
-        font-size: 1.7rem;
-        justify-content: flex-start;
-    }
-
-    .bio-content p {
-        font-size: 1rem;
-        line-height: 1.5;
-    }
-
-/* STRUCTURE CONCERT SUR MOBILE - TRONCATURE SUR LA VILLE (...) */
-.concert {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: left;
-    padding: 10px 4px;
-    gap: 10px;
-    min-width: 0; /* Permet aux enfants flex de se rétrécir */
-}
-
-.concert time {
-    font-size: 0.85rem;
-    flex: 0 0 auto;
-    text-align: left;
-}
-
-.concert .lieu {
-    font-size: 0.85rem;
-    text-align: left;
-    flex: 0 0 auto; /* Garde la salle affichée en entier */
-    white-space: nowrap;
-    margin-right: 0;
-}
-
-.concert .ville {
-    font-size: 0.85rem;
-    text-align: left;
-    flex: 0 1 auto;        /* Permet à la ville de se réduire si la ligne dépasse */
-    min-width: 0;         /* Autorise la réduction en flexbox */
-    white-space: nowrap;  /* Empêche le retour à la ligne */
-    overflow: hidden;      /* Masque le texte qui dépasse */
-    text-overflow: ellipsis; /* Affiche les '...' */
-}
-
-    /* Tirets roses conservés sur mobile, en plus petit pour laisser la place au texte */
-    .concert {
-        gap: 6px;
-    }
-
-    .concert .sep-icon {
-        width: 12px;
-        height: 12px;
-        margin: 0;
-    }
-
-    .footer {
-        font-size: 0.8rem;
-    }
-
     body {
         padding-top: 100px;
     }
@@ -894,18 +766,27 @@ a:hover {
         height: 26px;
     }
 
-    .player .tracklist li em {
-        font-weight: 400;
-        font-size: 1rem;
+    .titre,
+    .titre2 {
+        font-size: 1.7rem;
+        gap: 12px;
     }
 
+    .titre2 {
+        justify-content: flex-start;
+    }
+
+    .bio-content p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .player .tracklist li em,
     .player .tracklist li.active {
         font-weight: 400;
-        font-size: 1rem;
     }
 
-    .player .tracklist li {
-        font-weight: 200;
-        font-size: 1rem;
+    .footer {
+        font-size: 0.8rem;
     }
 }
