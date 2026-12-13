@@ -118,7 +118,12 @@
             button.type = 'button';
             number.textContent = formatTrackNumber(index);
             button.appendChild(number);
-            button.appendChild(document.createTextNode(' - ' + track.title));
+            var dash = document.createElement('span');
+            var title = document.createElement('span');
+            dash.textContent = '-';
+            title.textContent = track.title;
+            button.appendChild(dash);
+            button.appendChild(title);
             button.addEventListener('click', function () { select(index, true); });
             item.appendChild(button);
             list.appendChild(item);
