@@ -14,50 +14,60 @@ const goBackbtn = document.getElementById('goback-btn');
 const goNextbtn = document.getElementById('gonext-btn');
 
 // insérer les images et les indicateurs
-imagesArray.map((imageSrc, index) => {
+imagesArray.forEach((imageSrc, index) => {
     const imageElement = document.createElement('img');
     imageElement.src = imageSrc;
+    imageElement.alt = `Photo ${index + 1} sur ${imagesArray.length} du groupe Rosacanine`;
     imageElement.id = index;
     imageElement.classList.add("slide");
     slider.appendChild(imageElement);
 
     const indicatorElement = document.createElement("a");
     indicatorElement.href = `#${index}`;
+    indicatorElement.setAttribute('aria-label', `Photo ${index + 1}`);
     indicatorElement.classList.add('indicator');
-    indicators.appendChild(indicatorElement)
-})
+    indicators.appendChild(indicatorElement);
+});
 
-// Gestion du scroll
-const imageWidth = slider.clientWidth;
+const allIndicators = [...document.getElementsByClassName('indicator')];
+
+// La largeur d'une diapositive est relue à chaque fois : elle change avec la taille de la fenêtre
+// (et elle n'est pas encore connue quand le script démarre, avant le chargement des images).
+function slideWidth() {
+    return slider.clientWidth;
+}
+
+function currentSlideIndex() {
+    const index = Math.round(slider.scrollLeft / slideWidth());
+    return Math.min(Math.max(index, 0), imagesArray.length - 1);
+}
+
+function updateNavigation() {
+    const index = currentSlideIndex();
+    // Attribut hidden (et non style en ligne) : sur petit écran, la feuille de style cache de toute façon les flèches.
+    goBackbtn.hidden = index === 0;
+    goNextbtn.hidden = index === imagesArray.length - 1;
+    allIndicators.forEach((indicator, indicatorIndex) => {
+        indicator.classList.toggle('active', indicatorIndex === index);
+    });
+}
 
 slider.scrollTo(0, 0);
-let currentIndex = 0;
-currentIndex === 0 ? goBackbtn.style.display = "none" : goBackbtn.style.display = "block";
-document.querySelector(`a[href='#${currentIndex}']`).classList.add('active');
-
-// gestion de la navigation 
-let currentScrollLevel = slider.scrollLeft;
-slider.addEventListener('scroll', () => {
-    // Changement de l'index en cours
-    currentScrollLevel = slider.scrollLeft;
-    currentIndex = Math.floor(currentScrollLevel / imageWidth);
-
-    // Affichage de la navigation
-    currentIndex === 0 ? goBackbtn.style.display = "none" : goBackbtn.style.display = "block";
-    currentIndex === imagesArray.length - 1 ? goNextbtn.style.display = "none" : goNextbtn.style.display = "block";
-
-    // style indicator dynamique
-    const allIndicators = [...document.getElementsByClassName('indicator')];
-    allIndicators.map(indicator => indicator.classList.remove('active'));
-
-    document.querySelector(`a[href='#${currentIndex}']`).classList.add('active');
-})
+updateNavigation();
+slider.addEventListener('scroll', updateNavigation);
 
 // Navigation
 goBackbtn.addEventListener('click', () => {
-    slider.scrollBy(-imageWidth, 0);
-})
+    slider.scrollBy(-slideWidth(), 0);
+});
 
 goNextbtn.addEventListener('click', () => {
-    slider.scrollBy(imageWidth, 0);
-})
+    slider.scrollBy(slideWidth(), 0);
+});
+
+allIndicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', (event) => {
+        event.preventDefault(); // ne change ni l'adresse de la page ni sa position verticale
+        slider.scrollTo({ left: index * slideWidth() });
+    });
+});
