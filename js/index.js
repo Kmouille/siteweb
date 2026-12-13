@@ -11,34 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
     gtag('js', new Date());
     gtag('config', 'G-91H8NZ161R');
 
-    // ─── 2. SMOOTH SCROLL (Navigation) ───
-    var navLinks = document.querySelectorAll('.topnav a, .footer-nav a');
-
-    navLinks.forEach(function (link) {
-        link.addEventListener('click', function (e) {
-            var targetId = this.getAttribute('href');
-
-            if (targetId === '#') {
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-            }
-
-            var target = document.querySelector(targetId);
-            if (target) {
-                e.preventDefault();
-                var header = document.getElementById('header');
-                var headerHeight = header ? header.offsetHeight : 0;
-                var targetPosition = target.offsetTop - headerHeight - 10;
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
-    // ─── 3. BIO TOGGLE (Déplier/Replier) ───
+    // ─── 2. BIO TOGGLE (Déplier/Replier) ───
     var bioToggle = document.getElementById('bio-toggle');
     var bioSuite = document.getElementById('bio-suite');
 
@@ -49,134 +22,122 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-// ─── 4. FAÇADE YOUTUBE (AVEC API POUR BLOQUER LES SOUS-TITRES) ──
+    // ─── 3. FAÇADE YOUTUBE (AVEC API POUR BLOQUER LES SOUS-TITRES) ───
+    // L'API YouTube n'est chargée qu'au premier survol, focus ou clic sur une vignette.
+    // Un clic qui arrive avant la fin du chargement est mis en attente, puis exécuté.
+    var youtubeApiCallbacks = [];
+    var youtubeApiRequested = false;
 
-    // Charger le script d'API YouTube en arrière-plan
-    if (!window.YT) {
-        var tag = document.createElement('script');
-        tag.src = "https://www.youtube.com/iframe_api";
-        var firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    function whenYouTubeApiReady(callback) {
+        if (window.YT && window.YT.Player) {
+            callback();
+            return;
+        }
+        youtubeApiCallbacks.push(callback);
+        loadYouTubeApi();
     }
 
-    // Sélectionner TOUTES les façades au lieu d'une seule
-    var facades = document.querySelectorAll('.youtube-facade');
+    function loadYouTubeApi() {
+        if (youtubeApiRequested) return;
+        youtubeApiRequested = true;
 
-    facades.forEach(function (facade, index) {
-        facade.addEventListener('click', function () {
-            var videoId = this.getAttribute('data-id');
-            if (videoId && !this.querySelector('iframe')) {
-                
-                // Créer un ID unique pour chaque lecteur (ex: yt-player-container-0, yt-player-container-1)
-                var containerId = 'yt-player-container-' + index;
-                var playerContainer = document.createElement('div');
-                playerContainer.id = containerId;
-                
-                this.innerHTML = '';
-                this.appendChild(playerContainer);
+        var previousReadyHandler = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+            if (typeof previousReadyHandler === 'function') previousReadyHandler();
+            var callbacks = youtubeApiCallbacks;
+            youtubeApiCallbacks = [];
+            callbacks.forEach(function (callback) { callback(); });
+        };
 
-                // Initialiser le lecteur via l'API YouTube
-                new YT.Player(containerId, {
-                    videoId: videoId,
-                    host: 'https://www.youtube-nocookie.com',
-                    playerVars: {
-                        'autoplay': 1,
-                        'rel': 0,
-                        'cc_load_policy': 0, // Désactive l'affichage par défaut des sous-titres
-                        'hl': 'fr'
-                    },
-                    events: {
-                        'onReady': function (event) {
-                            var player = event.target;
-                            player.playVideo();
-                            
-                            // Force la désactivation de la piste de sous-titres dès la lecture
-                            try {
-                                player.unloadModule('captions');
-                                player.setOption('captions', 'track', {});
-                            } catch (e) {
-                                // Sécurité si le module n'est pas chargé
-                            }
-                        }
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.onerror = function () {
+            // Réseau bloqué : on autorise un nouvel essai au prochain clic.
+            youtubeApiRequested = false;
+        };
+        document.head.appendChild(tag);
+    }
+
+    function startYouTubePlayer(facade, containerId, videoId) {
+        new YT.Player(containerId, {
+            videoId: videoId,
+            host: 'https://www.youtube-nocookie.com',
+            playerVars: {
+                'autoplay': 1,
+                'rel': 0,
+                'cc_load_policy': 0, // Désactive l'affichage par défaut des sous-titres
+                'hl': 'fr'
+            },
+            events: {
+                'onReady': function (event) {
+                    var player = event.target;
+                    player.playVideo();
+
+                    // Force la désactivation de la piste de sous-titres dès la lecture
+                    try {
+                        player.unloadModule('captions');
+                        player.setOption('captions', 'track', {});
+                    } catch (e) {
+                        // Sécurité si le module n'est pas chargé
                     }
-                });
-            }
-        });
-    });
-
-    // ─── 5. GALERIE PHOTOS ───
-    var photoThumbLinks = document.querySelectorAll('.photo-thumb-link');
-    var photoPrincipale = document.getElementById('photo-principale');
-
-    photoThumbLinks.forEach(function (thumb) {
-        thumb.addEventListener('click', function (e) {
-            e.preventDefault();
-
-            var fullSrc = this.getAttribute('data-full');
-
-            if (photoPrincipale && fullSrc) {
-                photoPrincipale.src = fullSrc;
-                photoPrincipale.alt = this.querySelector('img').alt || 'Rosacanine';
-
-                photoThumbLinks.forEach(function (t) {
-                    t.classList.remove('active');
-                });
-                this.classList.add('active');
-
-                var photoMainEl = document.querySelector('.photo-main');
-                if (photoMainEl) {
-                    var headerH = document.getElementById('header') ? document.getElementById('header').offsetHeight : 0;
-                    window.scrollTo({
-                        top: photoMainEl.offsetTop - headerH - 20,
-                        behavior: 'smooth'
-                    });
                 }
             }
         });
-    });
-
-    // ─── 6. CHARGEMENT DES CONCERTS ───
-    function chargerLesConcerts() {
-        // Option A: Si le fichier distant appelle la fonction remplirConcerts
-        if (typeof remplirConcerts === 'function') {
-            if (typeof concertsAvenir !== 'undefined') remplirConcerts('concerts-avenir', concertsAvenir);
-            if (typeof concertsPasses !== 'undefined') remplirConcerts('concerts-passes', concertsPasses);
-            if (typeof concerts_avenir !== 'undefined') remplirConcerts('concerts-avenir', concerts_avenir);
-            if (typeof concerts_passes !== 'undefined') remplirConcerts('concerts-passes', concerts_passes);
-        } else {
-            // Option B: Fallback pour injecter dans les div modernes si remplirConcerts n'existe pas
-            var avenir = (typeof concerts_avenir !== 'undefined') ? concerts_avenir : ((typeof concertsAvenir !== 'undefined') ? concertsAvenir : []);
-            var passes = (typeof concerts_passes !== 'undefined') ? concerts_passes : ((typeof concertsPasses !== 'undefined') ? concertsPasses : []);
-            
-            var sepIcon = '<img class="sep-icon" src="images/logo/icons/tiret2.svg" alt="" aria-hidden="true">';
-
-            function injecter(elementId, liste) {
-                var container = document.getElementById(elementId);
-                if (!container || !Array.isArray(liste)) return;
-                container.innerHTML = '';
-                liste.forEach(function (c) {
-                    var div = document.createElement('div');
-                    div.className = 'concert';
-                    div.innerHTML = '<time>' + (c.date || c.Date) + '</time>' + sepIcon + '<span class="lieu">' + (c.lieu || c.Lieu) + '</span>' + sepIcon + '<span class="ville">' + (c.ville || c.Ville) + '</span>';
-                    container.appendChild(div);
-                });
-            }
-            injecter('concerts-avenir', avenir);
-            injecter('concerts-passes', passes);
-        }
     }
 
-    // Exécution du chargement des dates
-    chargerLesConcerts();
+    document.querySelectorAll('.youtube-facade').forEach(function (facade, index) {
+        facade.addEventListener('pointerenter', loadYouTubeApi, { once: true });
 
-    // ─── 7. CONCERTS PASSÉS TOGGLE ───
+        facade.addEventListener('click', function () {
+            var videoId = facade.getAttribute('data-id');
+            if (!videoId || facade.getAttribute('data-started')) return;
+            facade.setAttribute('data-started', 'true');
+
+            // Une seule fois par vignette. La vignette reste affichée tant que l'API n'est pas prête.
+            whenYouTubeApiReady(function () {
+                // ID unique pour chaque lecteur (ex: yt-player-container-0, yt-player-container-1)
+                var containerId = 'yt-player-container-' + index;
+                var playerContainer = document.createElement('div');
+                playerContainer.id = containerId;
+
+                facade.innerHTML = '';
+                facade.appendChild(playerContainer);
+
+                startYouTubePlayer(facade, containerId, videoId);
+            });
+        });
+    });
+
+    // ─── 4. CHARGEMENT DES CONCERTS ───
+    // Les listes `concertsAvenir` et `concertsPasses` viennent de
+    // https://rosacanine.github.io/data/js/concerts.js (chargé par index.html).
+    var separatorIcon = '<img class="sep-icon" src="images/logo/icons/tiret2.svg" alt="" aria-hidden="true">';
+
+    function renderConcerts(containerId, concertList) {
+        var container = document.getElementById(containerId);
+        if (!container || !Array.isArray(concertList)) return;
+        container.innerHTML = '';
+        concertList.forEach(function (concert) {
+            var row = document.createElement('div');
+            row.className = 'concert';
+            row.innerHTML = '<time>' + concert.date + '</time>' + separatorIcon +
+                '<span class="lieu">' + concert.lieu + '</span>' + separatorIcon +
+                '<span class="ville">' + concert.ville + '</span>';
+            container.appendChild(row);
+        });
+    }
+
+    renderConcerts('concerts-avenir', typeof concertsAvenir !== 'undefined' ? concertsAvenir : []);
+    renderConcerts('concerts-passes', typeof concertsPasses !== 'undefined' ? concertsPasses : []);
+
+    // ─── 5. CONCERTS PASSÉS TOGGLE ───
     var concertsToggle = document.getElementById('concerts-toggle');
     var concertsPassesDiv = document.getElementById('concerts-passes');
     var titrePassesDiv = document.getElementById('titre-passes');
 
     if (concertsToggle && concertsPassesDiv) {
         concertsToggle.addEventListener('click', function () {
-            var estVisible = concertsPassesDiv.style.display === 'block';
+            var estVisible = concertsPassesDiv.style.display !== 'none';
 
             if (estVisible) {
                 concertsPassesDiv.style.display = 'none';
@@ -185,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 concertsToggle.classList.remove('active');
             } else {
-                concertsPassesDiv.style.display = 'block';
+                concertsPassesDiv.style.display = ''; // retour à l'affichage défini par le CSS
                 if (titrePassesDiv) {
                     titrePassesDiv.textContent = '';
                     titrePassesDiv.style.borderBottom = '1px solid #FF008C';
@@ -197,7 +158,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ─── 8. LECTEUR AUDIO ───
+    // ─── 6. LECTEUR AUDIO ───
     var playerAudio = document.querySelector('.player audio');
     var trackItems = document.querySelectorAll('.player .tracklist li');
 
