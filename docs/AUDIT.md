@@ -21,6 +21,7 @@ Everything below was measured on the repository and the live site at that date.
 | No headings, no `robots.txt`, one-URL sitemap, no canonical or Open Graph | Added, with `MusicGroup` and `MusicEvent` structured data |
 | 8 CSS files with duplicated mobile copies | `base.css`, `fonts.css`, `home.css`, `epk.css`, `musique.css` |
 | 72 images never referenced (about 42 MB), legacy icons | Deleted (Git history keeps them) |
+| Images loaded at first display: 7.3 MB (home), 10.1 MB (`/epk`) | WebP at display size, lazy loading, sizes set: 0.2 MB and 0.6 MB (see `docs/IMAGES.md`) |
 | Carousel highlighted the wrong dot on narrow screens and on touch | Fixed (width read live, no sticky hover) |
 | Native audio bar, no keyboard use, hard-coded track list | Own controls, list in `content/player.json` |
 | `/presentation` page: broken PDF, no link to it | Removed |

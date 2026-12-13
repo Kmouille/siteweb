@@ -129,9 +129,22 @@ test('nom du fichier téléchargé', () => {
     assert.strictEqual(downloadName('A/B: "test"?'), 'Rosacanine - AB test.mp3');
 });
 
+test('les images affichées par le site sont légères (les originaux vont dans images/hd/)', () => {
+    const maxKilobytes = 400;
+    const walk = (folder) => fs.readdirSync(path.join(root, folder), { withFileTypes: true }).flatMap((entry) => {
+        const relative = path.join(folder, entry.name);
+        if (entry.isDirectory()) return entry.name === 'hd' ? [] : walk(relative);
+        return /\.(png|jpe?g|webp)$/i.test(entry.name) ? [relative] : [];
+    });
+    walk('images').forEach((image) => {
+        const kilobytes = fs.statSync(path.join(root, image)).size / 1024;
+        assert.ok(kilobytes <= maxKilobytes, `${image} pèse ${Math.round(kilobytes)} Ko (maximum ${maxKilobytes} Ko) : voir scripts/convert_image.py`);
+    });
+});
+
 // ─── Typographie : tiret simple uniquement ───
 test('aucun tiret long (cadratin ou demi-cadratin) dans le site', () => {
-    const folders = ['.', 'js', 'style', 'content', 'docs', 'test'];
+    const folders = ['.', 'js', 'style', 'content', 'docs', 'test', 'scripts'];
     const extensions = ['.html', '.js', '.css', '.json', '.md', '.xml', '.cjs', '.py'];
     folders.forEach((folder) => {
         fs.readdirSync(path.join(root, folder), { withFileTypes: true })

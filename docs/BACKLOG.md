@@ -14,8 +14,9 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - Home bio still says "un nouvel EP est annoncé" although "Une place" is out.
 - `/musique` lists only "D'un trait", not "Une place".
 
-## Images (see `docs/IMAGES-TODO.md`)
-- Resize and convert the images the site uses to WebP (the unreferenced ones are already deleted).
+## Images
+- Optional: a "Photos HD" download list on `/epk` using the files in `images/hd/` (press kits usually offer one).
+- The 2nd carousel photo (16:9) is stretched to the 4:3 slide height (already so before the image work). Choose `object-fit: cover` (crop) or `contain` (bars).
 
 ## Repositories and deployment
 - Archive `data`, `ep` and `Test-Site` on GitHub and unpublish their Pages (nothing in this repository depends on them).
