@@ -84,8 +84,11 @@ Delete only after step 3 passes. Verify with a search before each delete, for ex
 `grep -rn "RC-C.png" --include=*.html --include=*.js --include=*.css .`
 
 - `images/photos/jpeg/` (whole folder, 22.7 MB of duplicate PNGs)
-- Unused photos: `RC-C, D, F, J, K, M, N, O, P, Q, R, S, T, U, fleur`, `bio3.png`, `rosa2.png`,
-  `RC-photo-bio-new.jpg` (keep the `.webp` copies that the new `<picture>` tags use)
+- Unused photos: `RC-C, D, F, J, K, M, N, O, P, Q, R, S, T, U, fleur`, `bio3.png`, `rosa2.png`
+  (keep the `.webp` copies that the new `<picture>` tags use)
+- **Keep** `RC-photo-bio-new.jpg` (1332x1332) and `RC-pochette-1er.png`: since step 5 they are the Open Graph
+  preview images (`og:image`) on `/`, `/epk` and `/musique`. If you convert them, update the absolute URLs in the
+  `<head>` of those pages (Facebook and WhatsApp do not read WebP reliably, so keep a JPEG or PNG)
 - `images/fonds/` (`drap.jpg`, `lacet.jpg`)
 - `images/logo/fleur.png` and `fleur.png.2024_01_24_13_57_48.0.svg` (editor backup name)
 - Unused logos and icons: `logo-bc`, `logo-boutique`, `logo-rosacanine`, `logo-soundcloud`, `icons/tache2.svg`,

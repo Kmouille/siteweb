@@ -63,7 +63,7 @@ Même en local, l'accueil charge ces éléments depuis Internet :
 
 - **Les dates de concert**, le **lecteur audio** (5 MP3) et la **pochette** viennent du dépôt `Rosacanine/data`
   (`https://rosacanine.github.io/data/...`).
-- La police Oswald (Google Fonts), Google Analytics, et les vidéos YouTube.
+- Google Analytics et les vidéos YouTube. La police Oswald est hébergée dans `fonts/`.
 
 Conséquence : en local, on voit les dates **en ligne**, pas celles d'un fichier modifié chez soi (voir plus bas).
 
@@ -137,8 +137,11 @@ musique.html          liens d'écoute
 epk.html              dossier de presse, booking
 presentation.html     affichage du PDF de présentation
 js/index.js           bio, vidéos, lecteur audio, concerts
+js/analytics.js       Google Analytics (identifiant écrit une seule fois)
 js/carroussel.js      carrousel de l'EPK
-style/                feuilles de style (une par page, plus la version mobile)
+style/                feuilles de style (une par page, plus la version mobile), fonts*.css pour la police
+fonts/                police Oswald hébergée sur le site (licence OFL)
+robots.txt, sitemap.xml  référencement
 images/               logos, photos, icônes
 CNAME                 nom de domaine (ne pas supprimer)
 docs/AUDIT.md         audit technique et plan d'amélioration

@@ -4,8 +4,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rosacanine | Site officiel du groupe de Rock français</title>
-    <meta name="description" content="Site officiel de Rosacanine ! Groupe de rock français originaire de Toulouse. Découvrez notre EP 'D'un trait' et nos prochains concerts.">
+    <title>Rosacanine | Site officiel du groupe de rock français</title>
+    <meta name="description" content="Site officiel de Rosacanine, groupe de rock français de Toulouse. Écoutez les EP « Une place » et « D'un trait » et retrouvez les prochains concerts.">
+    <link rel="canonical" href="https://rosacanine.fr/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Rosacanine">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:title" content="Rosacanine | Site officiel du groupe de rock français">
+    <meta property="og:description" content="Site officiel de Rosacanine, groupe de rock français de Toulouse. Écoutez les EP « Une place » et « D'un trait » et retrouvez les prochains concerts.">
+    <meta property="og:url" content="https://rosacanine.fr/">
+    <meta property="og:image" content="https://rosacanine.fr/images/photos/RC-photo-bio-new.jpg">
+    <meta property="og:image:width" content="1332">
+    <meta property="og:image:height" content="1332">
+    <meta property="og:image:alt" content="Portrait du groupe Rosacanine">
+    <meta name="twitter:card" content="summary">
       
     <!-- Préchargement police et connexion au dépôt data -->
     <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,6 +31,33 @@
     <script src="js/analytics.js" defer></script>
     
     
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MusicGroup",
+      "name": "Rosacanine",
+      "url": "https://rosacanine.fr/",
+      "image": "https://rosacanine.fr/images/photos/RC-photo-bio-new.jpg",
+      "genre": "Rock",
+      "foundingDate": "2023-03",
+      "foundingLocation": { "@type": "Place", "name": "Toulouse, France" },
+      "album": [
+        { "@type": "MusicAlbum", "name": "Une place", "albumReleaseType": "https://schema.org/EPRelease", "datePublished": "2026" },
+        { "@type": "MusicAlbum", "name": "D'un trait", "albumReleaseType": "https://schema.org/EPRelease", "datePublished": "2024", "url": "https://rosacanine.fr/musique" }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/RosaCanineOfficiel",
+        "https://www.instagram.com/rosacanineofficiel",
+        "https://www.youtube.com/@rosacanineofficiel",
+        "https://open.spotify.com/intl-fr/artist/72cAU9wvmAOnqHbEgn7eYL",
+        "https://www.deezer.com/fr/artist/267788462",
+        "https://music.apple.com/fr/artist/rosacanine/1749500433",
+        "https://rosacanine.bandcamp.com/album/dun-trait",
+        "https://soundcloud.com/rosa-canine/albums"
+      ]
+    }
+    </script>
+
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="images/logo/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/logo/icons/favicon-32x32.png">
@@ -32,9 +71,11 @@
     <!-- ═══════════════ HEADER + Réseaux ═══════════════ -->
     <header class="header">
         <div class="wrap">
-            <a href="#" class="header-logo">
-                <img src="images/logo/logo-rosacanine-ligne.svg" alt="RosaCanine Logo">
-            </a>
+            <h1 class="header-title">
+                <a href="#" class="header-logo">
+                    <img src="images/logo/logo-rosacanine-ligne.svg" alt="Rosacanine">
+                </a>
+            </h1>
         </div>
         <div class="hero-social">
             <a href="https://www.facebook.com/RosaCanineOfficiel" target="_blank" rel="noopener noreferrer" title="Facebook">
@@ -74,8 +115,8 @@
                     <!-- Biographie (à droite, 1/3) -->
                     <div class="bio-text-content">
                         <div class="titre">
-                            <span>BIOGRAPHIE</span>
-                            <button id="bio-toggle" class="btn-toggle" aria-label="Développer la biographie">
+                            <h2>BIOGRAPHIE</h2>
+                            <button id="bio-toggle" class="btn-toggle" aria-label="Développer la biographie" aria-expanded="false" aria-controls="bio-suite">
                                 <svg viewBox="0 0 24 24" class="toggle-icon">
                                     <line x1="12" y1="5" x2="12" y2="19" class="icon-v"></line>
                                     <line x1="5" y1="12" x2="19" y2="12" class="icon-h"></line>
@@ -121,8 +162,8 @@
 
             <section class="section-concerts" id="concerts">
                 <div class="titre2">
-                    <span>CONCERTS</span>
-                    <button id="concerts-toggle" class="btn-toggle" aria-label="Afficher les concerts passés">
+                    <h2>CONCERTS</h2>
+                    <button id="concerts-toggle" class="btn-toggle" aria-label="Afficher les concerts passés" aria-expanded="false" aria-controls="concerts-passes">
                         <svg viewBox="0 0 24 24" class="toggle-icon">
                             <line x1="12" y1="5" x2="12" y2="19" class="icon-v"></line>
                             <line x1="5" y1="12" x2="19" y2="12" class="icon-h"></line>
@@ -141,6 +182,7 @@
             <!-- BLOC VIDÉO -->
 
             <section class="section-video" id="videos">
+                <h2 class="sr-only">Vidéos</h2>
                 <div class="video-wrap">
                     <div class="video-main">
                         <div class="youtube-facade" data-id="xeBsfkXbw5A">
@@ -176,6 +218,7 @@
         <!-- ═══════════════ COLONNE DROITE / STICKY (1/3 DE LA PAGE) ═══════════════ -->
 
         <aside class="sidebar-column" id="musique">
+            <h2 class="sr-only">Écouter l'EP « Une place »</h2>
             <div class="sticky-player">
                 <div class="player">
                     <div class="cover">

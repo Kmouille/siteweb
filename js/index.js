@@ -8,6 +8,8 @@ document.addEventListener('DOMContentLoaded', function () {
         bioToggle.addEventListener('click', function () {
             var isVisible = bioSuite.classList.toggle('visible');
             bioToggle.classList.toggle('active', isVisible);
+            bioToggle.setAttribute('aria-expanded', isVisible);
+            bioToggle.setAttribute('aria-label', isVisible ? 'Réduire la biographie' : 'Développer la biographie');
         });
     }
 
@@ -134,6 +136,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     titrePassesDiv.style.display = 'none';
                 }
                 concertsToggle.classList.remove('active');
+                concertsToggle.setAttribute('aria-expanded', 'false');
+                concertsToggle.setAttribute('aria-label', 'Afficher les concerts passés');
             } else {
                 concertsPassesDiv.style.display = ''; // retour à l'affichage défini par le CSS
                 if (titrePassesDiv) {
@@ -143,6 +147,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     titrePassesDiv.style.display = 'block';
                 }
                 concertsToggle.classList.add('active');
+                concertsToggle.setAttribute('aria-expanded', 'true');
+                concertsToggle.setAttribute('aria-label', 'Masquer les concerts passés');
             }
         });
     }
