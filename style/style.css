@@ -652,9 +652,15 @@ a:hover {
     text-overflow: ellipsis; /* Affiche les '...' */
 }
 
-    /* Masquage propre des séparateurs sans impacter la structure flex */
+    /* Tirets roses conservés sur mobile, en plus petit pour laisser la place au texte */
+    .concert {
+        gap: 6px;
+    }
+
     .concert .sep-icon {
-        display: none;
+        width: 12px;
+        height: 12px;
+        margin: 0;
     }
 
     .footer {
