@@ -84,4 +84,4 @@ Domaine chez IONOS (DNS), site chez GitHub Pages. Ne jamais supprimer le fichier
 ## Contenu du dépôt
 
 `content/` textes et lecteur modifiables · `media/music/` les morceaux · `images/` · `fonts/` police Oswald · `js/` · `style/` · `test/` · `robots.txt`, `sitemap.xml`.
-Images : 1600 px maximum, WebP ou JPEG, moins de 300 Ko ([`docs/IMAGES-TODO.md`](docs/IMAGES-TODO.md)).
+Images : 1600 px maximum, WebP ou JPEG, moins de 300 Ko ([`docs/IMAGES-TODO.md`](docs/IMAGES-TODO.md)). Idées et travaux en attente : [`docs/BACKLOG.md`](docs/BACKLOG.md)..
