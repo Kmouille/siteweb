@@ -207,7 +207,7 @@ Fallback if the band refuses GitHub accounts: option B with a Google Sheet "publ
 | --- | --- | --- |
 | 1 | P0 bugs 1, 2, 4, 5 (PDFs, div, YouTube) | 2 h |
 | 2 | **Done (without images):** deleted `js/concerts.js`, `style-test.css`, `portable.css`, `.DS_Store`, added `.gitignore`, removed stray tags and duplicate icon links. **Postponed:** image work, see `docs/IMAGES-TODO.md` | 3 h |
-| 3 | Concerts + bio to `content/*.json`, auto split by date, then `.pages.yml` | 1 day |
+| 3a | **Done:** concerts (82 rows) and bio moved to `content/concerts.json` and `content/bio.json`, automatic upcoming/past split, `MusicEvent` JSON-LD, tests, `data` merged (5 MP3 in `media/music/`). **3b, later:** Pages CMS (`.pages.yml`), then archive `data`, `ep`, `Test-Site` | 1 day |
 | 4 | **Done:** Bootstrap, jQuery, Font Awesome and ionicons removed, Oswald self-hosted, GA id in one file | 2 h |
 | 5 | **Done:** headings (h1/h2), `aria-expanded` on toggles, `robots.txt`, 3-URL sitemap, canonical, Open Graph, `MusicGroup` JSON-LD, per-page titles and descriptions. **Not done:** legal notice (needs publisher details), `MusicEvent` JSON-LD (needs step 3 data), EPK heading levels (4 `h1` on `/epk`, changing tags changes the look) | 3 h |
 | 6 | Archive `Test-Site`, `ep`, `data` | 30 min |

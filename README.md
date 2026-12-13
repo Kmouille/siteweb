@@ -59,13 +59,8 @@ En local il faut écrire `.html` à la fin. En ligne, GitHub Pages l'ajoute tout
 
 ## Ce qui vient d'ailleurs (internet obligatoire)
 
-Même en local, l'accueil charge ces éléments depuis Internet :
-
-- **Les dates de concert**, le **lecteur audio** (5 MP3) et la **pochette** viennent du dépôt `Rosacanine/data`
-  (`https://rosacanine.github.io/data/...`).
-- Google Analytics et les vidéos YouTube. La police Oswald est hébergée dans `fonts/`.
-
-Conséquence : en local, on voit les dates **en ligne**, pas celles d'un fichier modifié chez soi (voir plus bas).
+Même en local, l'accueil charge Google Analytics et les vidéos YouTube depuis Internet. Tout le reste
+(concerts, biographie, musique, pochette, police) est dans ce dépôt : on voit donc en local exactement ce qu'on a modifié.
 
 ## Vérifier que tout marche (5 minutes)
 
@@ -74,7 +69,8 @@ Cocher chaque ligne après avoir démarré le site :
 - [ ] L'accueil s'affiche : logo, photo, biographie, concerts, vidéos, lecteur à droite.
 - [ ] Le bouton **+** de la biographie déplie et replie le texte.
 - [ ] Le bouton **+** de Concerts affiche les concerts passés.
-- [ ] La liste "à venir" ne contient aucune date déjà passée.
+- [ ] La liste "à venir" ne contient aucune date déjà passée (sinon : "Aucun concert annoncé").
+- [ ] La biographie s'affiche (2 paragraphes, puis le reste avec le bouton **+** sur téléphone).
 - [ ] Un clic sur chaque vidéo lance YouTube (cliquer tout de suite après le chargement de la page).
 - [ ] Un clic sur un titre du lecteur lance le morceau, la fin d'un morceau passe au suivant.
 - [ ] Les 4 icônes réseaux (Facebook, Instagram, YouTube, email) ouvrent la bonne page.
@@ -87,22 +83,35 @@ Connu aujourd'hui (voir `docs/AUDIT.md`) : le PDF de présentation et le plan de
 
 ## Modifier le contenu
 
-### Les dates de concert (aujourd'hui)
+### Les dates de concert
 
-Les dates ne sont **pas** dans ce dépôt. Elles sont dans le dépôt `Rosacanine/data`, fichier `js/concerts.js` :
+Les dates sont dans **`content/concerts.json`**, une ligne par concert :
 
-1. Ouvrir https://github.com/Rosacanine/data/blob/main/js/concerts.js, cliquer sur le crayon.
-2. Ajouter une ligne dans `concertsAvenir`, sur le modèle des autres, sans oublier la virgule entre deux lignes :
-   `{ date: "12 Décembre 2026", lieu: "Nom de la salle", ville: "Ville (31)" },`
-3. Après le concert, **couper** la ligne et la **coller en haut** de `concertsPasses`.
-4. Enregistrer ("Commit changes"). Le site se met à jour en 1 à 10 minutes.
+```json
+{ "date": "2026-12-12", "venue": "Festival Panissal", "city": "La Salvetat Peyralès (12)" },
+```
 
-Si une erreur de syntaxe se glisse (virgule oubliée, guillemet manquant), la liste entière disparaît du site.
+- `date` : le jour, au format **AAAA-MM-JJ** (année, mois, jour avec deux chiffres).
+- `endDate` (facultatif) : dernier jour d'un concert ou d'une résidence sur plusieurs jours.
+  Exemple : `{ "date": "2025-11-25", "endDate": "2025-11-26", "venue": "Résidence", "city": "Cholet (49)" },`
+- `venue` : le lieu. `city` : la ville, peut rester vide (`""`).
 
-### La biographie, les liens, les textes
+Pas besoin de ranger les lignes ni de déplacer un concert passé : le site trie tout seul avec la date du jour.
+Règles du JSON : guillemets droits `"`, une virgule à la fin de chaque ligne **sauf la dernière**.
 
-Dans `index.html` (bloc `bio-content`) puis `epk.html`. Le texte est écrit à deux endroits : penser à modifier les deux.
-Écrire `Rosa<span class="accent">C</span>anine` pour garder le C rose.
+Après une modification, lancer le test (nécessite Node.js, facultatif) :
+
+```bash
+node --test test/
+```
+
+Il signale une date inexistante ou un champ manquant. Sans lui, ouvrir le site en local : si la liste est vide, la
+console du navigateur (F12) indique la ligne fautive.
+
+### La biographie
+
+Les textes sont dans **`content/bio.json`** : `short` et `more` pour l'accueil, `epk` pour le dossier de presse.
+Chaque élément de la liste est un paragraphe. Écrire simplement `RosaCanine` : le C rose est ajouté par le site.
 
 ### Les images
 
@@ -126,7 +135,7 @@ Le domaine est chez IONOS (DNS), le site est hébergé par GitHub Pages. Le fich
 | `Address already in use` | Le port 8000 est pris | Essayer un autre port : `python3 -m http.server 8001` |
 | Page blanche ou sans mise en forme | Ouverture par double-clic | Passer par `http://localhost:8000` |
 | `404` sur `/musique` en local | Pas de `.html` | Ouvrir `/musique.html` |
-| Pas de concerts, pas de musique | Pas de connexion, ou dépôt `data` indisponible | Vérifier Internet, ouvrir https://rosacanine.github.io/data/js/concerts.js |
+| Liste de concerts vide ou message "momentanément indisponibles" | Erreur dans `content/concerts.json` (virgule, guillemet) ou site ouvert par double-clic | Lancer `node --test test/`, ou regarder la console (F12). Passer par `http://localhost:8000` |
 | Ancienne version en ligne | Cache | `Ctrl+F5`, attendre 10 minutes |
 
 ## Contenu du dépôt
@@ -136,13 +145,18 @@ index.html            accueil
 musique.html          liens d'écoute
 epk.html              dossier de presse, booking
 presentation.html     affichage du PDF de présentation
-js/index.js           bio, vidéos, lecteur audio, concerts
+js/index.js           boutons bio et concerts passés, vidéos, lecteur audio
+js/concerts.js        affiche les concerts de content/concerts.json
+js/bio.js             affiche la biographie de content/bio.json
 js/analytics.js       Google Analytics (identifiant écrit une seule fois)
 js/carroussel.js      carrousel de l'EPK
 style/                feuilles de style (une par page, plus la version mobile), fonts*.css pour la police
 fonts/                police Oswald hébergée sur le site (licence OFL)
 robots.txt, sitemap.xml  référencement
 images/               logos, photos, icônes
+content/              textes modifiables : concerts.json, bio.json
+media/music/          les 5 morceaux du lecteur
+test/                 vérification du contenu (node --test test/)
 CNAME                 nom de domaine (ne pas supprimer)
 docs/AUDIT.md         audit technique et plan d'amélioration
 ```
