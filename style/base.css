@@ -1,0 +1,49 @@
+/* Base commune à toutes les pages : couleurs, remise à zéro, fond noir, police, accessibilité.
+   Chaque page charge ce fichier, puis fonts.css, puis son propre fichier (home.css, epk.css, musique.css).
+
+   Points de rupture utilisés dans le site : 992 px (tablette) et 600 px (téléphone).
+   Les feuilles sont écrites pour grand écran, les @media (max-width: ...) ne contiennent que les différences. */
+
+:root {
+    color-scheme: dark;
+
+    --rose: #FF008C;
+    --rose-hover: #cc006f;
+    --noir: #000000;
+    --noir-alt: #070707;
+    --blanc: #ffffff;
+    --gris-clair: #cccccc;
+    --gris-moyen: #666666;
+    --bordure: #1a1a1a;
+    --bordure-forte: #333333;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Oswald', Arial, sans-serif;
+    color: var(--blanc);
+    background-color: var(--noir);
+}
+
+/* Contour visible quand on navigue au clavier, jamais au clic */
+:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 2px;
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
