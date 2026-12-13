@@ -467,6 +467,29 @@ a:hover {
     vertical-align: middle;
 }
 
+/* Bureau : les concerts forment un tableau, colonnes alignées d'une ligne à l'autre */
+@media (min-width: 601px) {
+    /* Largeurs minimales identiques pour "à venir" et "passés" : les deux listes restent alignées entre elles */
+    #concerts-avenir,
+    #concerts-passes {
+        display: grid;
+        grid-template-columns: minmax(13rem, auto) auto minmax(0, 1fr) auto minmax(14rem, auto);
+        max-width: 860px;
+    }
+
+    .concert {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        column-gap: 10px;
+    }
+
+    .concert .lieu,
+    .concert .ville {
+        text-align: left;
+    }
+}
+
 .footer {
     background-color: var(--noir);
     padding: 30px 0;
