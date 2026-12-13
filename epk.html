@@ -7,21 +7,11 @@
     <meta name="description" content="Découvrez notre groupe de rock français Rosacanine originaire de Toulouse. Plongez dans notre univers musical et explorez notre discographie.">
     <link href="style/style-epk.css" rel="stylesheet" >
     <link href="style/portable-epk.css" rel="stylesheet" >
-    <!-- Police d'écriture-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300&display=swap" rel="stylesheet">
+    <!-- Police Oswald hébergée sur le site -->
+    <link href="style/fonts-light.css" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Icons menu -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-91H8NZ161R"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-91H8NZ161R');
-    </script>
+    <!-- Google Analytics -->
+    <script src="js/analytics.js" defer></script>
     <!-- ICONS-->
     <link rel="apple-touch-icon" sizes="180x180" href="images/logo/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="images/logo/icons/favicon-32x32.png">
@@ -47,11 +37,14 @@
                 <!-- <a href="#"></a> -->
                 </div>
     
-                <ion-icon name="chevron-forward" class="nav-btn" id="gonext-btn"></ion-icon>
-                <ion-icon name="chevron-back" class="nav-btn" id="goback-btn"></ion-icon>
+                <button type="button" class="nav-btn" id="gonext-btn" aria-label="Photo suivante">
+                    <svg viewBox="0 0 512 512" aria-hidden="true"><polyline points="184 112 328 256 184 400"/></svg>
+                </button>
+                <button type="button" class="nav-btn" id="goback-btn" aria-label="Photo précédente">
+                    <svg viewBox="0 0 512 512" aria-hidden="true"><polyline points="328 112 184 256 328 400"/></svg>
+                </button>
             </div>
     
-            <script src="https://unpkg.com/ionicons@5.0.0/dist/ionicons.js"></script>
             <script src="js/carroussel.js"></script>
         </section>
 

@@ -1,17 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    // ─── 1. GOOGLE ANALYTICS DYNAMIQUE ───
-    const gaScript = document.createElement('script');
-    gaScript.async = true;
-    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-91H8NZ161R';
-    document.head.appendChild(gaScript);
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-91H8NZ161R');
-
-    // ─── 2. BIO TOGGLE (Déplier/Replier) ───
+    // ─── 1. BIO TOGGLE (Déplier/Replier) ───
     var bioToggle = document.getElementById('bio-toggle');
     var bioSuite = document.getElementById('bio-suite');
 
@@ -22,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ─── 3. FAÇADE YOUTUBE (AVEC API POUR BLOQUER LES SOUS-TITRES) ───
+    // ─── 2. FAÇADE YOUTUBE (AVEC API POUR BLOQUER LES SOUS-TITRES) ───
     // L'API YouTube n'est chargée qu'au premier survol, focus ou clic sur une vignette.
     // Un clic qui arrive avant la fin du chargement est mis en attente, puis exécuté.
     var youtubeApiCallbacks = [];
@@ -108,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // ─── 4. CHARGEMENT DES CONCERTS ───
+    // ─── 3. CHARGEMENT DES CONCERTS ───
     // Les listes `concertsAvenir` et `concertsPasses` viennent de
     // https://rosacanine.github.io/data/js/concerts.js (chargé par index.html).
     var separatorIcon = '<img class="sep-icon" src="images/logo/icons/tiret2.svg" alt="" aria-hidden="true">';
@@ -130,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
     renderConcerts('concerts-avenir', typeof concertsAvenir !== 'undefined' ? concertsAvenir : []);
     renderConcerts('concerts-passes', typeof concertsPasses !== 'undefined' ? concertsPasses : []);
 
-    // ─── 5. CONCERTS PASSÉS TOGGLE ───
+    // ─── 4. CONCERTS PASSÉS TOGGLE ───
     var concertsToggle = document.getElementById('concerts-toggle');
     var concertsPassesDiv = document.getElementById('concerts-passes');
     var titrePassesDiv = document.getElementById('titre-passes');
@@ -158,7 +147,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ─── 6. LECTEUR AUDIO ───
+    // ─── 5. LECTEUR AUDIO ───
     var playerAudio = document.querySelector('.player audio');
     var trackItems = document.querySelectorAll('.player .tracklist li');
 

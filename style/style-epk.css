@@ -85,6 +85,24 @@ em {
   color: #FF008C;
 }
 
+button.nav-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.nav-btn svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 48px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .nav-btn:hover {
   color: rgba(240, 128, 128, 1);
   top: 48%;
