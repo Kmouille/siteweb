@@ -1,0 +1,17 @@
+{
+  "active": "une-place",
+  "albums": [
+    {
+      "id": "une-place",
+      "title": "Une place",
+      "cover": "images/photos/RC-pochette-2em.png",
+      "tracks": [
+        { "title": "Réponds-moi", "file": "media/music/reponds-moi.mp3" },
+        { "title": "Des yeux", "file": "media/music/des-yeux.mp3" },
+        { "title": "Lève la tête", "file": "media/music/leve-la-tete.mp3" },
+        { "title": "Une place", "file": "media/music/une-place.mp3" },
+        { "title": "A ta mémoire", "file": "media/music/a-ta-memoire.mp3" }
+      ]
+    }
+  ]
+}

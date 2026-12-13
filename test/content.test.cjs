@@ -72,3 +72,57 @@ test('content/bio.json contient les trois blocs de texte', () => {
         bio[key].forEach((text) => assert.ok(typeof text === 'string' && text.trim() !== ''));
     });
 });
+
+// ─── Lecteur : content/player.json ───
+const { isValidAlbum, pickAlbum, formatTrackNumber } = require('../js/player.js');
+const player = JSON.parse(fs.readFileSync(path.join(root, 'content/player.json'), 'utf8'));
+
+test('chaque album du lecteur est valide', () => {
+    assert.ok(player.albums.length > 0, 'aucun album');
+    player.albums.forEach((album) => assert.ok(isValidAlbum(album), `album invalide : ${JSON.stringify(album).slice(0, 80)}`));
+});
+
+test('l\'album actif existe et les identifiants sont uniques', () => {
+    const ids = player.albums.map((album) => album.id);
+    assert.strictEqual(new Set(ids).size, ids.length, 'deux albums ont le même id');
+    assert.ok(ids.includes(player.active), `"active" vaut "${player.active}", absent de la liste ${ids.join(', ')}`);
+});
+
+test('les pochettes et les morceaux existent dans le dépôt', () => {
+    player.albums.forEach((album) => {
+        assert.ok(fs.existsSync(path.join(root, album.cover)), `pochette introuvable : ${album.cover}`);
+        album.tracks.forEach((track) => assert.ok(fs.existsSync(path.join(root, track.file)), `fichier introuvable : ${track.file}`));
+    });
+});
+
+test('choix de l\'album et numérotation', () => {
+    const albums = [
+        { id: 'a', title: 'A', cover: 'a.png', tracks: [{ title: 't', file: 'a.mp3' }] },
+        { id: 'b', title: 'B', cover: 'b.png', tracks: [{ title: 't', file: 'b.mp3' }] },
+        { id: 'cassé', title: 'C' }
+    ];
+    assert.strictEqual(pickAlbum({ active: 'b', albums }).id, 'b');
+    assert.strictEqual(pickAlbum({ active: 'inconnu', albums }).id, 'a');
+    assert.strictEqual(pickAlbum({ active: 'cassé', albums }).id, 'a');
+    assert.strictEqual(pickAlbum({ albums: [] }), null);
+    assert.strictEqual(formatTrackNumber(0), '01');
+    assert.strictEqual(formatTrackNumber(11), '12');
+});
+
+// ─── Typographie : tiret simple uniquement ───
+test('aucun tiret long (cadratin ou demi-cadratin) dans le site', () => {
+    const folders = ['.', 'js', 'style', 'content', 'docs', 'test'];
+    const extensions = ['.html', '.js', '.css', '.json', '.md', '.xml', '.cjs', '.py'];
+    folders.forEach((folder) => {
+        fs.readdirSync(path.join(root, folder), { withFileTypes: true })
+            .filter((entry) => entry.isFile() && extensions.includes(path.extname(entry.name)))
+            .forEach((entry) => {
+                const relative = path.join(folder, entry.name);
+                if (relative === path.join('test', 'content.test.cjs')) return;
+                const lines = fs.readFileSync(path.join(root, relative), 'utf8').split('\n');
+                lines.forEach((line, index) => {
+                    assert.ok(!/[–—]/.test(line), `${relative}:${index + 1} contient un tiret long`);
+                });
+            });
+    });
+});

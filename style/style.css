@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════
-   ROSACANINE — Couleur #FF008C
+   ROSACANINE - Couleur #FF008C
    Style inspiré Cachemire & The Link Prod
    ═══════════════════════════════════════════ */
 
@@ -304,6 +304,7 @@ a:hover {
     width: 100%;
     max-width: 220px;
     margin: 0 auto;
+    aspect-ratio: 1 / 1; /* réserve la place avant le chargement de la pochette */
 }
 
 .player .cover img {
@@ -327,14 +328,23 @@ a:hover {
 }
 
 .player .tracklist li {
-    padding: 10px 12px;
-    font-size: 1rem;
     border-bottom: 1px solid #1a1a1a;
-    cursor: pointer;
     transition: background 0.2s, color 0.2s;
+}
+
+.player .tracklist button {
     display: flex;
     align-items: center;
     gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
 }
 
 .player .tracklist li:last-child {
@@ -617,7 +627,7 @@ a:hover {
         line-height: 1.5;
     }
 
-/* STRUCTURE CONCERT SUR MOBILE — TRONCATURE SUR LA VILLE (...) */
+/* STRUCTURE CONCERT SUR MOBILE - TRONCATURE SUR LA VILLE (...) */
 .concert {
     display: flex;
     align-items: center;
