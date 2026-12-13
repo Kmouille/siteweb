@@ -136,7 +136,7 @@
             <section class="section-concerts" id="concerts">
                 <div class="titre2">
                     <h2>CONCERTS</h2>
-                    <button id="concerts-toggle" class="btn-toggle" aria-label="Afficher les concerts passés" aria-expanded="false" aria-controls="concerts-passes">
+                    <button id="concerts-toggle" class="btn-toggle" aria-label="Afficher les concerts passés" aria-expanded="false" aria-controls="concerts-passes-bloc">
                         <svg viewBox="0 0 24 24" class="toggle-icon">
                             <line x1="12" y1="5" x2="12" y2="19" class="icon-v"></line>
                             <line x1="5" y1="12" x2="19" y2="12" class="icon-h"></line>
@@ -144,8 +144,10 @@
                     </button>
                 </div>
                 <div id="concerts-avenir"></div>
-                <div class="titre2" id="titre-passes" style="display:none; margin-top:30px;">Passés</div>
-                <div id="concerts-passes" style="display:none;"></div>
+                <div class="concerts-passes-bloc" id="concerts-passes-bloc">
+                    <hr class="concerts-separateur">
+                    <div id="concerts-passes"></div>
+                </div>
                 
                 <!-- Les concerts viennent de content/concerts.json -->
                 <script src="js/concerts.js"></script>
@@ -251,6 +253,7 @@
     </footer>
     <!-- Ton script JS principal -->
     <script src="js/bio.js"></script>
+    <script src="js/youtube.js"></script>
     <script src="js/player.js"></script>
     <script src="js/index.js"></script>
 

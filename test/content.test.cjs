@@ -73,6 +73,12 @@ test('content/bio.json contient les trois blocs de texte', () => {
     });
 });
 
+test('content/photos.json liste des photos qui existent', () => {
+    const photos = JSON.parse(fs.readFileSync(path.join(root, 'content/photos.json'), 'utf8'));
+    assert.ok(Array.isArray(photos) && photos.length > 0, 'liste de photos vide');
+    photos.forEach((photo) => assert.ok(fs.existsSync(path.join(root, photo)), `photo introuvable : ${photo}`));
+});
+
 // ─── Lecteur : content/player.json ───
 const { isValidAlbum, pickAlbum, formatTrackNumber, formatTime, downloadName } = require('../js/player.js');
 const player = JSON.parse(fs.readFileSync(path.join(root, 'content/player.json'), 'utf8'));

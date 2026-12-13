@@ -1,142 +1,26 @@
-document.addEventListener('DOMContentLoaded', function () {
-
-    // ─── 0. ANNÉE DU COPYRIGHT (suit l'année en cours) ───
-    var copyrightYears = document.getElementById('copyright-years');
+// Petits comportements de la page d'accueil : année du copyright et boutons "+" qui déplient une zone.
+(() => {
+    // Année du copyright : de l'année de départ (data-from) jusqu'à l'année en cours
+    const copyrightYears = document.getElementById('copyright-years');
     if (copyrightYears) {
-        var firstYear = Number(copyrightYears.getAttribute('data-from'));
-        var currentYear = new Date().getFullYear();
-        copyrightYears.textContent = currentYear > firstYear ? firstYear + '-' + currentYear : String(firstYear);
+        const firstYear = Number(copyrightYears.dataset.from);
+        const currentYear = new Date().getFullYear();
+        copyrightYears.textContent = currentYear > firstYear ? `${firstYear}-${currentYear}` : String(firstYear);
     }
 
-    // ─── 1. BIO TOGGLE (Déplier/Replier) ───
-    var bioToggle = document.getElementById('bio-toggle');
-    var bioSuite = document.getElementById('bio-suite');
-
-    if (bioToggle && bioSuite) {
-        bioToggle.addEventListener('click', function () {
-            var isVisible = bioSuite.classList.toggle('visible');
-            bioToggle.classList.toggle('active', isVisible);
-            bioToggle.setAttribute('aria-expanded', isVisible);
-            bioToggle.setAttribute('aria-label', isVisible ? 'Réduire la biographie' : 'Développer la biographie');
+    // Un bouton qui affiche ou cache une zone (classe "visible" sur la zone, "active" sur le bouton)
+    function setupToggle(button, target, closedLabel, openLabel) {
+        if (!button || !target) return;
+        button.addEventListener('click', () => {
+            const isOpen = target.classList.toggle('visible');
+            button.classList.toggle('active', isOpen);
+            button.setAttribute('aria-expanded', String(isOpen));
+            button.setAttribute('aria-label', isOpen ? openLabel : closedLabel);
         });
     }
 
-    // ─── 2. FAÇADE YOUTUBE (AVEC API POUR BLOQUER LES SOUS-TITRES) ───
-    // L'API YouTube n'est chargée qu'au premier survol, focus ou clic sur une vignette.
-    // Un clic qui arrive avant la fin du chargement est mis en attente, puis exécuté.
-    var youtubeApiCallbacks = [];
-    var youtubeApiRequested = false;
-
-    function whenYouTubeApiReady(callback) {
-        if (window.YT && window.YT.Player) {
-            callback();
-            return;
-        }
-        youtubeApiCallbacks.push(callback);
-        loadYouTubeApi();
-    }
-
-    function loadYouTubeApi() {
-        if (youtubeApiRequested) return;
-        youtubeApiRequested = true;
-
-        var previousReadyHandler = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = function () {
-            if (typeof previousReadyHandler === 'function') previousReadyHandler();
-            var callbacks = youtubeApiCallbacks;
-            youtubeApiCallbacks = [];
-            callbacks.forEach(function (callback) { callback(); });
-        };
-
-        var tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        tag.onerror = function () {
-            // Réseau bloqué : on autorise un nouvel essai au prochain clic.
-            youtubeApiRequested = false;
-        };
-        document.head.appendChild(tag);
-    }
-
-    function startYouTubePlayer(facade, containerId, videoId) {
-        new YT.Player(containerId, {
-            videoId: videoId,
-            host: 'https://www.youtube-nocookie.com',
-            playerVars: {
-                'autoplay': 1,
-                'rel': 0,
-                'cc_load_policy': 0, // Désactive l'affichage par défaut des sous-titres
-                'hl': 'fr'
-            },
-            events: {
-                'onReady': function (event) {
-                    var player = event.target;
-                    player.playVideo();
-
-                    // Force la désactivation de la piste de sous-titres dès la lecture
-                    try {
-                        player.unloadModule('captions');
-                        player.setOption('captions', 'track', {});
-                    } catch (e) {
-                        // Sécurité si le module n'est pas chargé
-                    }
-                }
-            }
-        });
-    }
-
-    document.querySelectorAll('.youtube-facade').forEach(function (facade, index) {
-        facade.addEventListener('pointerenter', loadYouTubeApi, { once: true });
-
-        facade.addEventListener('click', function () {
-            var videoId = facade.getAttribute('data-id');
-            if (!videoId || facade.getAttribute('data-started')) return;
-            facade.setAttribute('data-started', 'true');
-
-            // Une seule fois par vignette. La vignette reste affichée tant que l'API n'est pas prête.
-            whenYouTubeApiReady(function () {
-                // ID unique pour chaque lecteur (ex: yt-player-container-0, yt-player-container-1)
-                var containerId = 'yt-player-container-' + index;
-                var playerContainer = document.createElement('div');
-                playerContainer.id = containerId;
-
-                facade.innerHTML = '';
-                facade.appendChild(playerContainer);
-
-                startYouTubePlayer(facade, containerId, videoId);
-            });
-        });
-    });
-
-    // ─── 3. CONCERTS PASSÉS TOGGLE ───
-    var concertsToggle = document.getElementById('concerts-toggle');
-    var concertsPassesDiv = document.getElementById('concerts-passes');
-    var titrePassesDiv = document.getElementById('titre-passes');
-
-    if (concertsToggle && concertsPassesDiv) {
-        concertsToggle.addEventListener('click', function () {
-            var estVisible = concertsPassesDiv.style.display !== 'none';
-
-            if (estVisible) {
-                concertsPassesDiv.style.display = 'none';
-                if (titrePassesDiv) {
-                    titrePassesDiv.style.display = 'none';
-                }
-                concertsToggle.classList.remove('active');
-                concertsToggle.setAttribute('aria-expanded', 'false');
-                concertsToggle.setAttribute('aria-label', 'Afficher les concerts passés');
-            } else {
-                concertsPassesDiv.style.display = ''; // retour à l'affichage défini par le CSS
-                if (titrePassesDiv) {
-                    titrePassesDiv.textContent = '';
-                    titrePassesDiv.style.borderBottom = '1px solid #FF008C';
-                    titrePassesDiv.style.margin = '20px 0';
-                    titrePassesDiv.style.display = 'block';
-                }
-                concertsToggle.classList.add('active');
-                concertsToggle.setAttribute('aria-expanded', 'true');
-                concertsToggle.setAttribute('aria-label', 'Masquer les concerts passés');
-            }
-        });
-    }
-
-});
+    setupToggle(document.getElementById('bio-toggle'), document.getElementById('bio-suite'),
+        'Développer la biographie', 'Réduire la biographie');
+    setupToggle(document.getElementById('concerts-toggle'), document.getElementById('concerts-passes-bloc'),
+        'Afficher les concerts passés', 'Masquer les concerts passés');
+})();

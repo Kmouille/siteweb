@@ -44,7 +44,12 @@ Une ligne par concert :
 - `cover` : image carrée de la pochette. `file` : le MP3, à déposer dans `media/music/` (noms en minuscules, sans espace ni accent).
 - `active` : l'`id` de l'album affiché. Pour proposer un autre EP : ajouter un bloc dans `albums`, puis changer `active`.
 
-### Vérifier (facultatif, Node.js requis)
+### Photos du carrousel de l'EPK : `content/photos.json`
+
+Une liste de chemins d'images, dans l'ordre d'affichage : `"images/photos/RC-E.png",` (virgule à la fin de chaque ligne sauf la dernière).
+Déposer la photo dans `images/photos/`, puis l'ajouter à la liste.
+
+### Vérifier (facultatif, Node.js 20 ou plus)
 
 ```bash
 node --test test/
@@ -52,7 +57,7 @@ node --test test/
 
 ## 2. Lancer en local
 
-Prérequis : Git et Python 3.
+Prérequis : Git et Python 3.7 ou plus.
 
 ```bash
 git clone https://github.com/Rosacanine/siteweb.git

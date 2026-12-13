@@ -647,6 +647,22 @@ a:hover {
     height: 12px;
 }
 
+/* Concerts passés : cachés tant qu'on n'a pas cliqué sur le bouton + (js/index.js ajoute la classe "visible") */
+.concerts-passes-bloc {
+    display: none;
+}
+
+.concerts-passes-bloc.visible {
+    display: block;
+}
+
+.concerts-separateur {
+    height: 0;
+    margin: 30px 0 20px;
+    border: 0;
+    border-top: 1px solid var(--rose);
+}
+
 @media (min-width: 601px) {
     /* Largeurs minimales identiques pour "à venir" et "passés" : les deux listes restent alignées entre elles */
     #concerts-avenir,
