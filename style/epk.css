@@ -137,12 +137,12 @@ button.nav-btn {
 /******************BIO et MUSiC****************/
 /*********************************************/
 
-.logo-rc{
+.logo-rc {
   max-width: 200px;
   margin-bottom: 30px;
 }
 
-.origine{
+.origine {
   margin-bottom: 30px;
 }
 
@@ -174,13 +174,14 @@ button.nav-btn {
   margin-bottom: 20px;
 }
 
-/* Pour améliorer la lisibilité du texte */
-.bio p {
-  font-size:1.3em; 
-  color: var(--blanc); 
-  line-height :1.4 ;
-  margin-top: 30px; 
+.bio p,
+.booking p {
+  line-height: 1.4;
+  margin-top: 30px;
+}
 
+.bio p {
+  font-size: 1.3em;
 }
 
 h1 {
@@ -189,12 +190,11 @@ h1 {
 }
 
 h2 {
-  color: var(--blanc);
   margin-top: 30px;
 }
 
-h3{
-  color: rgba(255, 255, 255, 0.9); /* Blanc avec 10% de transparence */
+h3 {
+  color: rgba(255, 255, 255, 0.9); /* blanc légèrement atténué */
   margin-bottom: 10px;
 }
 
@@ -220,11 +220,7 @@ h3{
 }
 
 .booking p {
-  font-size:1.1em; 
-  color: var(--blanc); 
-  line-height :1.4 ;
-  margin-top: 30px; 
-
+  font-size: 1.1em;
 }
 
 
@@ -233,20 +229,20 @@ h3{
 /*********************************************/
 
 .lien-icone {
-  display: inline-block; 
-  margin-left: 15px; /* Espacement entre les icônes */
+  display: inline-block;
+  margin-left: 15px;
 }
 
 .lien-icone img {
-  width: 40px; /* Taille des icônes des réseaux sociaux */
-  height: auto; /* Maintient le ratio d'aspect */
+  width: 40px;
+  height: auto;
 }
 
 .lien-icone:hover {
-  opacity: 0.5; /* Effet au survol */
+  opacity: 0.5;
 }
 
-.social-icons{
+.social-icons {
   margin-bottom: 20px;
   margin-top: 40px;
 }
