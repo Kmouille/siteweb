@@ -1,224 +1,41 @@
-# Audit rosacanine.fr, first pass (2026-12-13)
+# Audit history, 2026-12-13
 
-Scope: technical only. No change of design, fonts, colors or brand.
-Nothing was modified in the code or the images. Numbers come from `git ls-files`, `curl` on the live site and
-Pillow WebP re-encoding tests (quality 80). Image gains are estimates, to be checked visually.
+Short record of the first audit and what came out of it. Open work is in `docs/BACKLOG.md`.
+Everything below was measured on the repository and the live site at that date.
 
-## 0. How the site really runs
+## How the site runs
+- Content is served by **GitHub Pages** from `main` (built-in "pages build and deployment", no workflow file).
+- **IONOS holds only the domain and DNS** (name servers `ns10xx.ui-dns.*`). Check that no unused IONOS hosting package is billed.
+- Nothing is built: plain HTML, CSS and JavaScript. No npm dependency.
 
-| Fact | Evidence |
+## What the audit found, and what was done
+
+| Finding | Result |
 | --- | --- |
-| Content is served by **GitHub Pages**, not IONOS | `server: GitHub.com`, A records 185.199.108-111.153, `CNAME` file |
-| IONOS only holds the **domain and DNS** | name servers `ns10xx.ui-dns.*` (IONOS). Check whether a paid IONOS hosting package is still billed for nothing |
-| No workflow file in the repo | no `.github/`. The run `39116760732` is most likely GitHub's built-in `pages-build-deployment` ("deploy from branch"). `gh` is not installed here, so I could not open it |
-| Live `index.html` is identical to `main` | `diff` empty |
-| The home page depends on a **second repo** at runtime | `https://rosacanine.github.io/data/js/concerts.js`, 5 MP3, the EP cover |
-| 3 sibling repos are also published | `github.io/data`, `github.io/ep`, `github.io/Test-Site` all answer 200 |
+| Home page loaded concerts, MP3s and cover from a second repo (`data`) | Merged: `content/`, `media/music/`, `images/` |
+| Concerts moved from upcoming to past by hand | Automatic, from the visitor's date (`content/concerts.json`) |
+| Bio copied in three places | `content/bio.json`, one text for home and press kit |
+| Unclosed `<div>`, stray tags, YouTube click race | Fixed |
+| Bootstrap 3.3.7, jQuery 3.3.1, Font Awesome, ionicons | Removed |
+| Google Fonts requested from Google | Oswald self-hosted in `fonts/` |
+| No headings, no `robots.txt`, one-URL sitemap, no canonical or Open Graph | Added, with `MusicGroup` and `MusicEvent` structured data |
+| 8 CSS files with duplicated mobile copies | `base.css`, `fonts.css`, `home.css`, `epk.css`, `musique.css` |
+| 72 images never referenced (about 42 MB), legacy icons | Deleted (Git history keeps them) |
+| Carousel highlighted the wrong dot on narrow screens and on touch | Fixed (width read live, no sticky hover) |
+| Native audio bar, no keyboard use, hard-coded track list | Own controls, list in `content/player.json` |
+| `/presentation` page: broken PDF, no link to it | Removed |
 
-## 1. Bugs to fix first (P0)
+## Decisions taken
+- Keep Google Analytics. The missing consent banner is a known legal risk (CNIL asks for consent for GA4).
+- Keep the own audio player (best quality, no third party). The MP3s are 160 kbps; re-export at 320 kbps if the WAV masters are found.
+- Edit content with JSON files now, Pages CMS later.
+- No SoundCloud or Bandcamp embed (their look cannot match the site, and they add tracking).
+- Archive the siblings `data`, `ep` and `Test-Site` on GitHub. Nothing in this repository depends on them any more.
 
-| # | Problem | Where | Fix |
-| --- | --- | --- | --- |
-| 1 | **`RC_Presentation.pdf` is not a PDF.** It is a 171-byte macOS bookmark file. "Dossier de Presse" on `/epk` and the whole `/presentation` page are broken | root, live size 171 B | Re-export the real PDF and commit it |
-| 2 | **`RC_plan_scene_fiche_tech.pdf` does not exist** (404 live). "Plan de Scène & Fiche Technique" on `/epk` is dead | `epk.html:89` | Add the file or remove the link. This is the booking page: fix before anything else |
-| 3 | **Stale concert shown as upcoming.** "12 Décembre 2026, Festival Panissal" is still in `concertsAvenir` on 13 Dec. Upcoming/past is moved by hand | `data/js/concerts.js` | Sort by date in code (see section 6) |
-| 4 | **(fixed, step 1)** **Unclosed `<div>` on the home page.** The second video block is nested inside the first, and `video-wrap`/`video-main` are never closed. Layout depends on the browser's error recovery | `index.html:143-169` | Close the div, one `video-wrap` per video |
-| 5 | **(fixed, step 1)** **YouTube click race.** The API script is injected on load, but a click before it is ready calls `YT.Player` on `undefined`. The facade is already emptied, so the user sees a blank box | `js/index.js:61-100` | Wait for `onYouTubeIframeAPIReady`, or drop the API and use a plain `youtube-nocookie.com/embed/ID?autoplay=1&cc_load_policy=0` iframe (no 2nd script) |
-| 6 | **`/musique` only lists "D'un trait"**, but the home links to it from the "Une place" player | `musique.html` | Add the 2nd EP (content change, your call) |
-| 7 | In the `ep` repo, the first `<audio source>` is `music/REPONDS MOI.mp3`, a relative path to a folder that does not exist (404) | `../ep/index.html` | Moot if `ep` is archived |
+## Third-party code still loaded
+| Item | Note |
+| --- | --- |
+| Google Analytics `gtag.js` | served by Google, always current |
+| YouTube IFrame API | loaded only on first hover or click on a video |
 
-## 2. Non-standard HTML, SEO ("ranking") and style
-
-HTML validity (parser check, balanced tags):
-
-- `index.html`: 6 unclosed elements at EOF (`html, body, main, div, section, div`) because of bug 4.
-- `musique.html:42,44`: two stray `</div>` (the `<div>` opening the cover block is closed twice).
-- `epk.html:82`: stray `</span>` inside the bio paragraph.
-- `favicon.ico` linked twice (`shortcut icon` + `icon`) on 3 pages. `theme-color` is `#000000` on home, `#ffffff` on the others.
-- Obsolete tags kept on 3 pages: `msapplication-*`, `mask-icon`, `browserconfig.xml`, `mstile-150x150.png`, `site.webmanifest` with empty `name`.
-- File names with spaces and capitals used in URLs: `REPONDS MOI.mp3`, `YouTube Music.png`, `amazon music.png`. They work but are fragile (needs `%20`, case-sensitive on GitHub Pages).
-- `target="_blank"` without `rel="noopener"` on `musique.html` and `epk.html`. Same-site links opened in a new tab (`/musique`).
-- Inline `style="display:none"` in `index.html` and JS writing `style.display` instead of toggling a class.
-
-Semantics and accessibility (no visual change needed):
-
-- **Home has no `<h1>` and no `<h2>`** (0 headings). "BIOGRAPHIE" and "CONCERTS" are `<span>`/`<div>`. Search engines get no page outline. Use `h1` (visually hidden or the logo) and `h2` for the section titles, same CSS.
-- Toggle buttons (`bio-toggle`, `concerts-toggle`) have a fixed `aria-label` ("Développer…") that never changes and no `aria-expanded`.
-- Track list is `<li>` with a click handler: not reachable by keyboard. Use `<button>` inside the `li`.
-- EPK carousel images are created by JS without `alt`, width or height.
-- `<a href="#">` for the logo.
-
-Ranking / SEO:
-
-- `robots.txt`: **missing** (404).
-- `sitemap.xml`: lists only `/`, `lastmod` 2023-08-30. Missing `/musique`, `/epk`. Generated by a third-party tool.
-- No `<link rel="canonical">`, no Open Graph / Twitter tags (links shared on Facebook/Instagram show no preview image), no JSON-LD (`MusicGroup`, `MusicEvent` for upcoming concerts; `ladebacle` already does this).
-- Page titles: `musique.html` and `epk.html` use the same generic title style, `/musique` has no description specific to the EP.
-- **Duplicate public copies**: `github.io/Test-Site` and `github.io/ep` are indexable and contain the same band text.
-- Bio text is copy-pasted in 3 places (`index.html`, `epk.html`, `ep`) and they already differ (EPK still names the four members, home does not).
-
-Privacy / legal (France):
-
-- **Google Analytics loads with no consent banner** (`G-91H8NZ161R`, hard-coded in 4 files). Under CNIL rules GA4 needs consent. Options: consent banner, or switch to a cookieless tool (Plausible, GoatCounter, Umami).
-- **Google Fonts** are fetched from Google servers (IP sent to Google, case law in Germany/EU). Self-host Oswald: also faster (no 2 extra origins).
-- EPK shows a booking phone number in clear. Fine if intended.
-- No legal notice page (mentions légales) with the publisher name. Required for a French site even for an association.
-
-CSS:
-
-- `style-test.css` is unused, has dead vendor prefixes, an invalid `linear-gradient(top, …)` and a `url("/audio/pages/…jpg")` that does not exist.
-- `portable.css` is not linked by any page.
-- 4 CSS files are pairs (`style-x.css` + `portable-x.css`) doing the same thing with `@media (max-width: 996px)`. Merge into one file per page, or one shared file.
-- Two `!important` in `style.css` (L414-415) and two in `style-epk.css`.
-- Oswald requested with 4 weights (300/400/600/700) on home, 1 weight (300) elsewhere. Check which weights are really used and request only those.
-
-## 3. Unused resources, articles, code
-
-**Images** (the big one). 103 files, 59 MB in `images/`:
-
-| Group | Files | Size |
-| --- | --- | --- |
-| Referenced by a page, CSS or JS | 36 | 16.8 MB |
-| **Not referenced anywhere** | **67** | **42.4 MB** |
-
-The unreferenced set contains:
-
-- `images/photos/jpeg/` (22.7 MB): a copy of the PNGs. The folder is called `jpeg` but holds PNGs.
-- 8 `.webp` files (1.1 MB) already made but not used here (they are used in `Test-Site`).
-- Unused photos `RC-C, D, F, J, K, M, N, O, P, Q, R, S, T, U, fleur`, `bio3.png` (2.2 MB), `rosa2.png` (1.7 MB), `RC-photo-bio-new.jpg`.
-- `images/fonds/drap.jpg` (1.1 MB, 4204x5452), `lacet.jpg`.
-- `fleur.png` (362 KB) and `fleur.png.2024_01_24_13_57_48.0.svg` (516 KB, an editor backup name).
-- Unused logos/icons: `logo-bc`, `logo-boutique`, `logo-rosacanine`, `logo-soundcloud`, `tache2/3.svg`, `tiret.svg`, `now-playing.svg`.
-- `logo-tiktok.svg` is only referenced inside an HTML comment.
-
-Decision needed from the band: keep an "originals" archive outside the website repo (Drive, NAS), delete from the repo.
-
-**Code**
-
-- `js/concerts.js` (9.5 KB): not loaded by any page, **stale** (the live data is in the `data` repo), yet published at `rosacanine.fr/js/concerts.js`. Delete.
-- `js/index.js` dead blocks: smooth-scroll for `.topnav/.footer-nav` (no such element), photo gallery (`.photo-thumb-link`), `#header` lookups, and the "Option A" concert path (`remplirConcerts` does not exist in the live `data/js/concerts.js`, so only the fallback "Option B" ever ran). About 40% of the file. **Done in step 1.** The page only needs: bio toggle, YouTube facade, concerts toggle, audio player.
-- `.DS_Store` x4 committed. `.vscode/settings.json` committed (harmless, it sets Live Server port 5501).
-- No `.gitignore`.
-- `README.md` is 1 line.
-
-**Repo weight**: working tree 58 MB, `.git` 189 MB (PNG history). Do not rewrite history for now. Removing files will not shrink `.git` but removes them from checkout and from the published site.
-
-## 4. Bundle size gains
-
-Home page, cold load, desktop (measured on live):
-
-| Resource | Now | After resize + WebP (estimate) |
-| --- | --- | --- |
-| `Bio.jpg` 2935x4403, shown about 650 px wide | 1,966 KB | ~70 KB (1000 px) |
-| `bio2.jpg` (mobile) 2935x2933 | 1,091 KB | ~35 KB |
-| EP cover `RC-pochette-2em.png` 1400x1400, from the `data` repo, shown small | 2,635 KB | ~70 KB |
-| `miniatureyt.png` 1161x653 (shown 480 px, lazy) | 379 KB | ~15 KB |
-| `miniatureyt2.png` 2560x1360 (shown 480 px, lazy) | 2,285 KB | ~15 KB |
-| **Total images** | **~7.4 MB** | **~0.2 MB** |
-
-- EPK carousel: 6 PNG, 5.6 MB -> about 0.5 MB.
-- `RC-pochette-1er.png` (1.8 MB) on `/musique` and `/epk`: -> under 100 KB.
-- Platform logos: `spotify.png` is 3072x766 (108 KB) for a logo shown at about 100 px. Convert to SVG/WebP at 2x display size.
-- MP3: 5 tracks, 3.5 to 4.3 MB each (about 19 MB), fetched on demand only. Fine. `LE JOUR D'APRES.mp3` (3.7 MB) is in `data` but not in the home player (the `ep` page lists it).
-- Drop the eager `iframe_api` script (not measured) and load nothing from YouTube before a click.
-- `epk.html`: Font Awesome 5.15.4 CSS loaded from cdnjs (size not measured) but **no `fa-` class is used**. Remove. `ionicons` JS from unpkg is used for 2 chevrons: replace with 2 inline SVG.
-- `presentation.html`: Bootstrap CSS + JS and jQuery for one modal box: remove (3 requests, size not measured).
-- Self-host Oswald (woff2, subset latin): removes 2 connections.
-
-Realistic result: home first load from about 7.5 MB to under 0.6 MB without any visual change (same crop, same ratio).
-
-Tooling: a one-off script (Pillow or `cwebp`/`squoosh-cli`), run by hand, committing the output. No build step needed. Keep `<picture>` with a PNG/JPG fallback only if you need IE-era support (you do not).
-
-## 5. Obsolete libraries
-
-| Library | Version | Page | State |
-| --- | --- | --- | --- |
-| Bootstrap CSS/JS (maxcdn) | 3.3.7 (2016) | `presentation.html` | End of life. Known XSS (CVE-2018-14040/14041/14042, CVE-2019-8331). Used only for a modal frame. Remove |
-| jQuery | 3.3.1 (2018) | `presentation.html` | CVE-2019-11358, CVE-2020-11022/11023. Not used by any local code. Remove |
-| Font Awesome | 5.15.4 | `epk.html` | Loaded, unused. Remove |
-| ionicons | 5.0.0 (2020), legacy `ionicons.js`, from unpkg without SRI | `epk.html` | Current major is 7. Replace with inline SVG |
-| YouTube iframe API | live | `index.html` | Works, but see bug 5 |
-| gtag.js | live | all | Fine technically, see privacy |
-| `data/js/concerts.js` executed from another repo | n/a | `index.html` | Anyone with push on `data` runs code on rosacanine.fr. Move the data into this repo |
-
-There is no `package.json`, no bundler, no npm dependency. That is a strength: do not add one just for this.
-
-## 6. Sibling repositories
-
-| Repo | Verdict | Why |
-| --- | --- | --- |
-| `../data` | **Used in production, keep for now** | Serves `concerts.js`, 5 MP3 and the EP cover to `rosacanine.fr`. Last commit 2026-11-30, this is where concerts are edited today. Also holds a full duplicate of the images (50 MB `.git`) |
-| `../ep` | **Probably obsolete, ask before archiving** | One-page EP teaser, last commit 2026-01-02, live on `github.io/ep`. Content now covered by the home player and `/epk`. Depends on `data` for images and MP3. Check that no QR code, flyer or social bio points to it |
-| `../Test-Site` | **Unused, archive** | Older redesign prototype (hamburger menu, WebP, preload). Last commit 2026-03-20. Public and indexable at `github.io/Test-Site` (duplicate content). Only value: its optimized `.webp` files (RC-photo-bio-new 361 KB vs 1.97 MB JPEG) |
-
-Cleanup order: (1) move concerts, music and used images into `siteweb`, (2) repoint `index.html` to local paths, (3) archive `Test-Site`, then `ep`, then `data` on GitHub (Settings, Archive), and unpublish their Pages.
-
-## 7. Making edition simple
-
-### What exists in the two reference projects
-
-| | `ladebacle` | `lesproductionsduchauve` |
-| --- | --- | --- |
-| Stack | Plain static site, no build | Astro, Node 24, build, CI (Vitest, Prettier, `astro check`) |
-| Content | `dates.csv` (`date,venue,city,link`, `JJ/MM/AAAA`) read in the browser by `js/dates.js` | Markdown + YAML collections in `src/content/`, validated by a schema |
-| Editing | Edit the CSV on github.com or in Excel, push | **Pages CMS** (`.pages.yml`, app.pagescms.org, GitHub login), form per content type, image upload, date picker, regex validation, drafts |
-| Upcoming/past | Automatic, compared with today's date | n/a |
-| Extras | `MusicEvent` JSON-LD from the CSV, a unit test for the parser | Guide for a non-developer (`docs/guide-yves.md`) |
-| Weak points | Hand-made CSV parser (splits on the first 3 commas, breaks on a comma in a venue name). French Excel saves `;` and Windows-1252. Needs a local web server (no `file://`) | Needs a build and Node. Overkill for one page |
-
-### Options for RosaCanine
-
-| Option | Effort | Editor experience | Risk |
-| --- | --- | --- | --- |
-| A. Keep JS arrays in `data` | 0 | Edit JS code, move rows by hand (this is why bug 3 happens) | High |
-| B. `concerts.csv` in `siteweb` (ladebacle way) | 0.5 day | Edit in GitHub web editor | Quotes, commas, accents, Excel encoding. No validation |
-| **C. `concerts.json` + `site.json` in `siteweb` + Pages CMS** | 1 day | Form with date picker, mandatory fields, ordered list, no Git knowledge | Needs each editor to have a GitHub account with write access |
-| D. Migrate to Astro like Chauve | 3+ days | Same as C | Adds Node, build and CI for 1 page. Not justified |
-
-**Recommendation: C, in two steps.** Step 1 is B's logic with JSON (safe to parse, no CSV traps). Step 2 adds Pages CMS on top without touching the site code.
-
-Proposed files (no build step, `fetch()` at page load, same as ladebacle):
-
-```
-content/concerts.json     [{ "date": "2026-12-12", "endDate": null, "venue": "Festival Panissal",
-                             "city": "La Salvetat-Peyralès (12)", "link": "" }, ...]
-content/site.json         { "bio": ["paragraph 1", "paragraph 2", ...], "bioMore": [...],
-                            "email": "...", "socials": [...], "copyrightFrom": 2023 }
-.pages.yml                Pages CMS config (collection concerts, file site)
-```
-
-Rules to keep the page identical:
-
-- Dates stored as ISO `YYYY-MM-DD` (+ optional `endDate` for "25 au 26 Novembre 2025"). JS formats them in French exactly like today ("27 MARS 2026").
-- Upcoming = `date >= today` (or `endDate`), sorted ascending. Past sorted descending. Nobody moves rows.
-- Write "RosaCanine" in plain text in the JSON. JS wraps the `C` in `<span class="accent">`. Editors never touch HTML.
-- Past concerts hidden by the existing "+" toggle, unchanged.
-- Add a 5-line parser test (like `ladebacle/test/dates.test.js`) run with `node --test`, optional.
-- Add `MusicEvent` JSON-LD generated from the upcoming list (SEO gain).
-- Import the 82 existing rows (1 upcoming, 81 past) with a one-time script, check count equals the current page.
-
-Pages CMS facts to confirm before starting (I did not run it): it must be given access to the `Rosacanine/siteweb` repo, each editor needs a GitHub account with write access, each save is a commit, GitHub Pages redeploys in about 1 minute. The `lesproductionsduchauve/.pages.yml` file is a ready template (object lists, date, text, regex validation).
-
-Fallback if the band refuses GitHub accounts: option B with a Google Sheet "published as CSV" fetched by the page. It adds a third-party runtime dependency, so use it only if needed.
-
-## 8. Suggested plan
-
-| Step | Content | Effort |
-| --- | --- | --- |
-| 1 | P0 bugs 1, 2, 4, 5 (PDFs, div, YouTube) | 2 h |
-| 2 | **Done (without images):** deleted `js/concerts.js`, `style-test.css`, `portable.css`, `.DS_Store`, added `.gitignore`, removed stray tags and duplicate icon links. **Postponed:** image work, see `docs/IMAGES-TODO.md` | 3 h |
-| 3a | **Done:** concerts (82 rows) and bio moved to `content/concerts.json` and `content/bio.json`, automatic upcoming/past split, `MusicEvent` JSON-LD, tests, `data` merged (5 MP3 in `media/music/`). **3b, later:** Pages CMS (`.pages.yml`), then archive `data`, `ep`, `Test-Site` | 1 day |
-| 4 | **Done:** Bootstrap, jQuery, Font Awesome and ionicons removed, Oswald self-hosted, GA id in one file | 2 h |
-| 5 | **Done:** headings (h1/h2), `aria-expanded` on toggles, `robots.txt`, 3-URL sitemap, canonical, Open Graph, `MusicGroup` JSON-LD, per-page titles and descriptions. **Not done:** legal notice (needs publisher details), `MusicEvent` JSON-LD (needs step 3 data), EPK heading levels (4 `h1` on `/epk`, changing tags changes the look) | 3 h |
-| 6 | Archive `Test-Site`, `ep`, `data` | 30 min |
-| 7 | Optional: a small GitHub Action that checks links and HTML on each push | 2 h |
-
-## 9. Decisions (answered 2026-12-13)
-
-1. PDFs (presentation, stage plan): the band does not have them yet. Out of scope for now. `/epk` and `/presentation` are not linked from the home page, so P0 bugs 1 and 2 are low urgency. The old versions are recoverable with `git show 704233e:RC_Presentation.pdf` (17 MB, May 2025, outdated).
-2. Nothing outside the site points to `github.io/ep`, `/Test-Site` or `rosacanine.github.io/data/`. `Test-Site` and `ep` can be archived now. `data` can be archived once its content is moved into `siteweb`, because `index.html` still loads from it.
-3. Band members accept GitHub accounts: option C (JSON files + Pages CMS) is confirmed.
-4. Analytics: keep Google Analytics (revised). The consent-banner point from section 2 stays open as a known legal risk, to be accepted or handled later. Cheap improvement: load `gtag` from one shared snippet instead of 4 copies of the ID.
-5. IONOS contract: still to check (domain only, or hosting too).
-6. `/presentation` removed (page, `pdf.css` and the 171-byte stub `RC_Presentation.pdf`). The "Dossier de Presse" button on `/epk` stays and points to `RC_Presentation.pdf`, to be added when the band has the real file.
-7. CSS merged (done): `base.css` (tokens, reset, focus, reduced motion), `fonts.css`, `home.css`, `epk.css`, `musique.css`. The `portable-*` files, `fonts-light.css` and `pdf.css` are gone. Breakpoints: 992 px and 600 px. Screenshots at 1400, 900 and 420 px are pixel-identical to before, except the accepted changes listed in the commit messages (true bold and Oswald body text on EPK and music).
+Tooling needs only Node 20 or later (tests, `node --test test/`) and Python 3.7 or later (`serve.py`).

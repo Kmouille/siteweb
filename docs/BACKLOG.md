@@ -15,10 +15,10 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - `/musique` lists only "D'un trait", not "Une place".
 
 ## Images (see `docs/IMAGES-TODO.md`)
-- Resize and convert to WebP, then delete the 67 unreferenced files (about 42 MB).
+- Resize and convert the images the site uses to WebP (the unreferenced ones are already deleted).
 
 ## Repositories and deployment
-- Archive `data`, `ep` and `Test-Site` on GitHub, unpublish their Pages.
+- Archive `data`, `ep` and `Test-Site` on GitHub and unpublish their Pages (nothing in this repository depends on them).
 - Preview environment (Netlify or Cloudflare Pages) and a protected `main` branch with pull requests.
 
 ## Legal and privacy
