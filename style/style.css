@@ -314,10 +314,165 @@ a:hover {
     box-shadow: 0 8px 25px rgba(255, 0, 140, 0.2);
 }
 
+/* Commandes du lecteur : l'élément <audio> reste caché, js/player.js pilote ces boutons */
 .player audio {
+    display: none;
+}
+
+.player .controls {
     width: 100%;
-    height: 35px;
-    accent-color: var(--rose);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player .transport {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.player .control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--blanc);
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.player .control svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.player .control:hover:not(:disabled) {
+    color: var(--rose);
+}
+
+.player .control:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.player .control-play {
+    width: 44px;
+    height: 44px;
+    background-color: var(--rose);
+    color: var(--noir);
+}
+
+.player .control-play svg {
+    width: 24px;
+    height: 24px;
+}
+
+.player .control-play:hover:not(:disabled) {
+    background-color: var(--rose-hover);
+    color: var(--noir);
+}
+
+.player .control-play .icon-pause,
+.player .control-play.is-playing .icon-play {
+    display: none;
+}
+
+.player .control-play.is-playing .icon-pause {
+    display: block;
+}
+
+.player .control:focus-visible,
+.player .player-range:focus-visible,
+.player .tracklist button:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 2px;
+}
+
+.player .player-time {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: var(--gris-clair);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Barres de position et de volume : fond gris, partie jouée en rose (--fill est réglé par js/player.js) */
+.player .player-range {
+    --fill: 0%;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.player .player-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--rose) var(--fill), #666 var(--fill));
+}
+
+.player .player-range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: #666;
+}
+
+.player .player-range::-moz-range-progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--rose);
+}
+
+.player .player-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rose);
+}
+
+.player .player-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rose);
+}
+
+.player .player-volume {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.player .player-volume .player-range {
+    width: 110px;
+}
+
+.player .control .icon-waves {
+    stroke: currentColor;
+}
+
+.player .control.is-muted .icon-waves {
+    display: none;
+}
+
+/* Sur téléphone, le volume se règle avec les boutons de l'appareil */
+@media (max-width: 600px) {
+    .player .player-volume {
+        display: none;
+    }
 }
 
 .player .tracklist {

@@ -74,7 +74,7 @@ test('content/bio.json contient les trois blocs de texte', () => {
 });
 
 // ─── Lecteur : content/player.json ───
-const { isValidAlbum, pickAlbum, formatTrackNumber } = require('../js/player.js');
+const { isValidAlbum, pickAlbum, formatTrackNumber, formatTime } = require('../js/player.js');
 const player = JSON.parse(fs.readFileSync(path.join(root, 'content/player.json'), 'utf8'));
 
 test('chaque album du lecteur est valide', () => {
@@ -107,6 +107,15 @@ test('choix de l\'album et numérotation', () => {
     assert.strictEqual(pickAlbum({ albums: [] }), null);
     assert.strictEqual(formatTrackNumber(0), '01');
     assert.strictEqual(formatTrackNumber(11), '12');
+});
+
+test('affichage du temps de lecture', () => {
+    assert.strictEqual(formatTime(0), '0:00');
+    assert.strictEqual(formatTime(188.8), '3:08');
+    assert.strictEqual(formatTime(59.99), '0:59');
+    assert.strictEqual(formatTime(600), '10:00');
+    assert.strictEqual(formatTime(NaN), '0:00');
+    assert.strictEqual(formatTime(Infinity), '0:00');
 });
 
 // ─── Typographie : tiret simple uniquement ───

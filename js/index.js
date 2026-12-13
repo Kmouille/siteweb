@@ -1,5 +1,13 @@
 document.addEventListener('DOMContentLoaded', function () {
 
+    // ─── 0. ANNÉE DU COPYRIGHT (suit l'année en cours) ───
+    var copyrightYears = document.getElementById('copyright-years');
+    if (copyrightYears) {
+        var firstYear = Number(copyrightYears.getAttribute('data-from'));
+        var currentYear = new Date().getFullYear();
+        copyrightYears.textContent = currentYear > firstYear ? firstYear + '-' + currentYear : String(firstYear);
+    }
+
     // ─── 1. BIO TOGGLE (Déplier/Replier) ───
     var bioToggle = document.getElementById('bio-toggle');
     var bioSuite = document.getElementById('bio-suite');
