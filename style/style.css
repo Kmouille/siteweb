@@ -536,13 +536,6 @@ a:hover {
     }
 }
 
-/* Sur téléphone, le volume se règle avec les boutons de l'appareil */
-@media (max-width: 600px) {
-    .player .player-volume {
-        display: none;
-    }
-}
-
 .player .tracklist {
     list-style: none;
     padding: 0;
