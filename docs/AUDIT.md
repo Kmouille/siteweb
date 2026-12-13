@@ -206,7 +206,7 @@ Fallback if the band refuses GitHub accounts: option B with a Google Sheet "publ
 | Step | Content | Effort |
 | --- | --- | --- |
 | 1 | P0 bugs 1, 2, 4, 5 (PDFs, div, YouTube) | 2 h |
-| 2 | Resize/convert images, switch `src`, delete unreferenced images and `js/concerts.js`, `style-test.css`, `portable.css`, `.DS_Store`, add `.gitignore` | 3 h |
+| 2 | **Done (without images):** deleted `js/concerts.js`, `style-test.css`, `portable.css`, `.DS_Store`, added `.gitignore`, removed stray tags and duplicate icon links. **Postponed:** image work, see `docs/IMAGES-TODO.md` | 3 h |
 | 3 | Concerts + bio to `content/*.json`, auto split by date, then `.pages.yml` | 1 day |
 | 4 | Remove Bootstrap/jQuery/Font Awesome/ionicons, self-host Oswald | 2 h |
 | 5 | Headings, `robots.txt`, full sitemap, canonical, Open Graph, JSON-LD, legal notice, consent or cookieless analytics | 3 h |
