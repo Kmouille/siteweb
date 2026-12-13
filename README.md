@@ -34,11 +34,11 @@ Prérequis : Git et Python 3.
 ```bash
 git clone https://github.com/Rosacanine/siteweb.git
 cd siteweb
-python3 -m http.server 8000        # Windows : py -m http.server 8000
+python3 serve.py                   # Windows : py serve.py
 ```
 
 Ouvrir http://localhost:8000 (arrêt : `Ctrl+C`). Ne pas ouvrir `index.html` par double-clic.
-Autres pages : `/musique.html`, `/epk.html` (en ligne : `/musique`, `/epk`).
+Autres pages : `/musique`, `/epk`. `serve.py` (et non `python -m http.server`) permet de se positionner dans un morceau.
 Alternative : extension VS Code "Live Server" (port 5501 déjà réglé).
 
 À contrôler : concerts et bio affichés, bouton **+** de la bio (téléphone) et des concerts passés, vidéos, lecteur audio, console (F12) sans erreur rouge.
@@ -54,7 +54,8 @@ Domaine chez IONOS (DNS), site chez GitHub Pages. Ne jamais supprimer le fichier
 | Symptôme | Solution |
 | --- | --- |
 | Liste de concerts vide ou "indisponibles" | Erreur dans `concerts.json` (virgule, guillemet) : `node --test test/` ou console (F12) |
-| `Address already in use` | Autre port : `python3 -m http.server 8001` |
+| `Address already in use` | Autre port : `python3 serve.py 8001` |
+| Impossible de se positionner dans un morceau | Utiliser `serve.py` (le serveur Python de base ne le gère pas) |
 | Page sans mise en forme | Passer par `http://localhost:8000`, pas par double-clic |
 
 ## Contenu du dépôt
