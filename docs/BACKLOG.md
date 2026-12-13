@@ -26,7 +26,7 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - Google Analytics has no consent banner (accepted risk for now).
 
 ## Press kit
-- Real `RC_Presentation.pdf` and stage plan PDF (both links on `/epk` are broken).
+- Real `RC_Presentation.pdf` and `RC_plan_scene_fiche_tech.pdf` at the site root (both links on `/epk` give a 404 until then).
 - Decide whether the home page should link to `/epk` (no page links to it today).
 - `/epk` has four `h1`; fixing the levels needs CSS changes.
 

@@ -220,3 +220,4 @@ Fallback if the band refuses GitHub accounts: option B with a Google Sheet "publ
 3. Band members accept GitHub accounts: option C (JSON files + Pages CMS) is confirmed.
 4. Analytics: keep Google Analytics (revised). The consent-banner point from section 2 stays open as a known legal risk, to be accepted or handled later. Cheap improvement: load `gtag` from one shared snippet instead of 4 copies of the ID.
 5. IONOS contract: still to check (domain only, or hosting too).
+6. `/presentation` removed (page, `pdf.css` and the 171-byte stub `RC_Presentation.pdf`). The "Dossier de Presse" button on `/epk` stays and points to `RC_Presentation.pdf`, to be added when the band has the real file.
