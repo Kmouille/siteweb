@@ -188,6 +188,13 @@ a:hover {
     color: inherit;
 }
 
+.concerts-empty {
+    grid-column: 1 / -1;
+    padding: 20px;
+    text-align: center;
+    color: var(--gris-clair);
+}
+
 /* Texte lisible par les lecteurs d'écran et les moteurs de recherche, invisible à l'écran */
 .sr-only {
     position: absolute;

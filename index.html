@@ -19,9 +19,8 @@
     <meta property="og:image:alt" content="Portrait du groupe Rosacanine">
     <meta name="twitter:card" content="summary">
       
-    <!-- Préchargement police et connexion au dépôt data -->
+    <!-- Préchargement de la police -->
     <link rel="preload" href="fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://rosacanine.github.io">
     
     <!-- CSS -->
     <link href="style/fonts.css" rel="stylesheet">
@@ -125,34 +124,8 @@
                         </div>
 
                         <div class="bio-content">
-                            <p>
-                                Rosa<span class="accent">C</span>anine éclot en mars 2023 à Toulouse (Nord s’il vous plaît). 
-                            </p>
-                            <p>
-                                Tirant son nom de cet arbuste épineux et rustique, cette rose-chien leur ressemble.
-                            </p>
-                            <div class="bio-suite" id="bio-suite">
-                                <p>
-                                    Quatre garçons, biberonnés à la chanson française, secoués par les sonorités directes du rock et portés par le goût des refrains qui collent et se chantent à pleine voix. 
-                                    Lectures, rêveries et quotidien irriguent chaque mot. 
-                                    La formule est simple, dynamique, efficace : basse, guitares, batterie, voix. 
-                                    En français dans le texte. Un rock vibrant, ancré, qui refuse le superflu et regarde droit.
-                                </p>
-                                <p>
-                                    Sur scène, le plaisir se partage. 
-                                    Des chansons qui embarquent dans une bataille sensible, sans jamais lâcher la main. 
-                                    Regards complices, émotion palpable, énergie communicative. 
-                                    Dès les premiers pas, le groupe enchaîne clubs, festivals locaux et premières parties. 
-                                </p>
-                                <p>
-                                    Accompagné par La Gespe (SMAC - 65) en 2026, le propos s'affirme et un nouvel EP est annoncé.
-                                </p>
-                                <p>
-                                    Faire communion est primordial. 
-                                    Le rock a cette vertu. 
-                                    Rosa<span class="accent">C</span>anine l'incarne à merveille.
-                                </p>
-                            </div>
+                            <div data-bio="short"></div>
+                            <div class="bio-suite" id="bio-suite" data-bio="more"></div>
                         </div>
                     </div>
                 </div>
@@ -174,8 +147,8 @@
                 <div class="titre2" id="titre-passes" style="display:none; margin-top:30px;">Passés</div>
                 <div id="concerts-passes" style="display:none;"></div>
                 
-                <!-- Charger le JS depuis le repo data -->
-                <script src="https://rosacanine.github.io/data/js/concerts.js"></script>
+                <!-- Les concerts viennent de content/concerts.json -->
+                <script src="js/concerts.js"></script>
                 
             </section>
 
@@ -222,20 +195,20 @@
             <div class="sticky-player">
                 <div class="player">
                     <div class="cover">
-                        <img src="https://rosacanine.github.io/data/images/photos/RC-pochette-2em.png" alt="Pochette EP Une Place - Rosacanine">
+                        <img src="images/photos/RC-pochette-2em.png" alt="Pochette EP Une Place - Rosacanine">
                     </div>
                     
                     <audio id="audioPlayer" controls>
-                        <source id="audioSource" src="https://rosacanine.github.io/data/music/REPONDS MOI.mp3" type="audio/mpeg">
+                        <source id="audioSource" src="media/music/reponds-moi.mp3" type="audio/mpeg">
                         Votre navigateur ne supporte pas l'audio HTML5.
                     </audio>
 
                     <ul class="tracklist" id="trackList">
-                        <li class="active" data-src="https://rosacanine.github.io/data/music/REPONDS MOI.mp3"><em>01</em> - Réponds-moi</li>
-                        <li data-src="https://rosacanine.github.io/data/music/DES YEUX.mp3"><em>02</em> - Des yeux</li>
-                        <li data-src="https://rosacanine.github.io/data/music/LEVE LA TETE.mp3"><em>03</em> - Lève la tête</li>
-                        <li data-src="https://rosacanine.github.io/data/music/UNE PLACE.mp3"><em>04</em> - Une place</li>
-                        <li data-src="https://rosacanine.github.io/data/music/A TA MEMOIRE.mp3"><em>05</em> - A ta mémoire</li>
+                        <li class="active" data-src="media/music/reponds-moi.mp3"><em>01</em> - Réponds-moi</li>
+                        <li data-src="media/music/des-yeux.mp3"><em>02</em> - Des yeux</li>
+                        <li data-src="media/music/leve-la-tete.mp3"><em>03</em> - Lève la tête</li>
+                        <li data-src="media/music/une-place.mp3"><em>04</em> - Une place</li>
+                        <li data-src="media/music/a-ta-memoire.mp3"><em>05</em> - A ta mémoire</li>
                     </ul>
                 </div>
                 <div class="lien-music">
@@ -255,6 +228,7 @@
         </div>
     </footer>
     <!-- Ton script JS principal -->
+    <script src="js/bio.js"></script>
     <script src="js/index.js"></script>
 
 </body>

@@ -99,29 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // ─── 3. CHARGEMENT DES CONCERTS ───
-    // Les listes `concertsAvenir` et `concertsPasses` viennent de
-    // https://rosacanine.github.io/data/js/concerts.js (chargé par index.html).
-    var separatorIcon = '<img class="sep-icon" src="images/logo/icons/tiret2.svg" alt="" aria-hidden="true">';
-
-    function renderConcerts(containerId, concertList) {
-        var container = document.getElementById(containerId);
-        if (!container || !Array.isArray(concertList)) return;
-        container.innerHTML = '';
-        concertList.forEach(function (concert) {
-            var row = document.createElement('div');
-            row.className = 'concert';
-            row.innerHTML = '<time>' + concert.date + '</time>' + separatorIcon +
-                '<span class="lieu">' + concert.lieu + '</span>' + separatorIcon +
-                '<span class="ville">' + concert.ville + '</span>';
-            container.appendChild(row);
-        });
-    }
-
-    renderConcerts('concerts-avenir', typeof concertsAvenir !== 'undefined' ? concertsAvenir : []);
-    renderConcerts('concerts-passes', typeof concertsPasses !== 'undefined' ? concertsPasses : []);
-
-    // ─── 4. CONCERTS PASSÉS TOGGLE ───
+    // ─── 3. CONCERTS PASSÉS TOGGLE ───
     var concertsToggle = document.getElementById('concerts-toggle');
     var concertsPassesDiv = document.getElementById('concerts-passes');
     var titrePassesDiv = document.getElementById('titre-passes');
@@ -153,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ─── 5. LECTEUR AUDIO ───
+    // ─── 4. LECTEUR AUDIO ───
     var playerAudio = document.querySelector('.player audio');
     var trackItems = document.querySelectorAll('.player .tracklist li');
 
