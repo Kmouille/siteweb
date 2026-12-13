@@ -21,6 +21,29 @@ Une ligne par concert :
 `short` et `more` pour l'accueil, `epk` pour le dossier de presse. Un élément de liste = un paragraphe.
 Écrire `RosaCanine` en texte simple : le C rose est ajouté par le site.
 
+### Lecteur de musique : `content/player.json`
+
+```json
+{
+  "active": "une-place",
+  "albums": [
+    {
+      "id": "une-place",
+      "title": "Une place",
+      "cover": "images/photos/RC-pochette-2em.png",
+      "tracks": [
+        { "title": "Réponds-moi", "file": "media/music/reponds-moi.mp3" },
+        { "title": "Des yeux", "file": "media/music/des-yeux.mp3" }
+      ]
+    }
+  ]
+}
+```
+
+- `tracks` : les morceaux **dans l'ordre d'écoute** (la numérotation 01, 02... est automatique).
+- `cover` : image carrée de la pochette. `file` : le MP3, à déposer dans `media/music/` (noms en minuscules, sans espace ni accent).
+- `active` : l'`id` de l'album affiché. Pour proposer un autre EP : ajouter un bloc dans `albums`, puis changer `active`.
+
 ### Vérifier (facultatif, Node.js requis)
 
 ```bash
@@ -41,7 +64,7 @@ Ouvrir http://localhost:8000 (arrêt : `Ctrl+C`). Ne pas ouvrir `index.html` par
 Autres pages : `/musique`, `/epk`. `serve.py` (et non `python -m http.server`) permet de se positionner dans un morceau.
 Alternative : extension VS Code "Live Server" (port 5501 déjà réglé).
 
-À contrôler : concerts et bio affichés, bouton **+** de la bio (téléphone) et des concerts passés, vidéos, lecteur audio, console (F12) sans erreur rouge.
+À contrôler : concerts et bio affichés, bouton **+** de la bio (téléphone) et des concerts passés, vidéos, lecteur audio (clic sur un titre, barre de position), console (F12) sans erreur rouge.
 
 ## 3. Mettre en ligne
 
@@ -60,5 +83,5 @@ Domaine chez IONOS (DNS), site chez GitHub Pages. Ne jamais supprimer le fichier
 
 ## Contenu du dépôt
 
-`content/` textes modifiables · `media/music/` les 5 morceaux · `images/` · `fonts/` police Oswald · `js/` · `style/` · `test/` · `robots.txt`, `sitemap.xml`.
+`content/` textes et lecteur modifiables · `media/music/` les morceaux · `images/` · `fonts/` police Oswald · `js/` · `style/` · `test/` · `robots.txt`, `sitemap.xml`.
 Images : 1600 px maximum, WebP ou JPEG, moins de 300 Ko ([`docs/IMAGES-TODO.md`](docs/IMAGES-TODO.md)).
