@@ -137,7 +137,7 @@ a:hover {
     font-style: normal;
 }
 
-/* Titres de section : balises h1/h2 pour la structure, même rendu que les anciens span */
+/* Titres de section : balises h1/h2 pour la structure, avec l'apparence du texte voisin */
 .header-title,
 .titre h2,
 .titre2 h2 {

@@ -1,8 +1,9 @@
 /* Base commune à toutes les pages : couleurs, remise à zéro, fond noir, police, accessibilité.
    Chaque page charge ce fichier, puis fonts.css, puis son propre fichier (home.css, epk.css, musique.css).
 
-   Points de rupture utilisés dans le site : 992 px (tablette) et 600 px (téléphone).
-   Les feuilles sont écrites pour grand écran, les @media (max-width: ...) ne contiennent que les différences. */
+   Points de rupture utilisés dans le site : 992 px (tablette) et 600 px (téléphone), plus 400 px pour le lecteur.
+   Les feuilles sont écrites pour grand écran, les @media (max-width: ...) ne contiennent que les différences.
+   Exception : les lignes de concerts de l'accueil sont écrites pour téléphone, puis élargies à partir de 601 px. */
 
 :root {
     color-scheme: dark;
