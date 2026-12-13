@@ -31,5 +31,4 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - `/epk` has four `h1`; fixing the levels needs CSS changes.
 
 ## CSS and code
-- Merge the `style-*.css` / `portable-*.css` pairs.
 - Optional GitHub Action running `node --test test/` on each push.

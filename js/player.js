@@ -5,7 +5,7 @@
 //   cover    image carrée de la pochette
 //   tracks   morceaux dans l'ordre d'écoute (la numérotation 01, 02... est automatique)
 //
-// Les boutons, la barre de position et le volume sont dans index.html et stylés dans style.css.
+// Les boutons, la barre de position et le volume sont dans index.html et stylés dans home.css.
 // L'élément <audio> ne sert que de moteur : ses commandes natives sont masquées.
 (function () {
     function isValidAlbum(album) {

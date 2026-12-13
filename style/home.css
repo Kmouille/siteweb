@@ -1,37 +1,16 @@
 /* ═══════════════════════════════════════════
-   ROSACANINE - Couleur #FF008C
-   Style inspiré Cachemire & The Link Prod
+   ROSACANINE - Page d'accueil
+   Couleurs, reset, police et fond noir : voir base.css
    ═══════════════════════════════════════════ */
 
-/* ─── VARIABLES COULEURS ─── */
-:root {
-    --rose: #FF008C;
-    --rose-hover: #cc006f;
-    --noir: #000000;
-    --noir-alt: #070707;
-    --gris: #ffffff;
-    --gris-clair: #cccccc;
-    --blanc: #ffffff;
-}
-
-/* ─── RESET ─── */
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
-    font-family: 'Oswald', Arial, sans-serif;
     font-weight: 300;
-    color: var(--blanc);
-    background-color: var(--noir);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     padding-top: 170px;
@@ -292,7 +271,7 @@ a:hover {
 .player {
     background-color: var(--noir-alt);
     padding: 20px;
-    border: 1px solid #1a1a1a;
+    border: 1px solid var(--bordure);
     border-radius: 6px;
     display: flex;
     flex-direction: column;
@@ -414,13 +393,13 @@ a:hover {
 .player .player-range::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
-    background: linear-gradient(to right, var(--rose) var(--fill), #666 var(--fill));
+    background: linear-gradient(to right, var(--rose) var(--fill), var(--gris-moyen) var(--fill));
 }
 
 .player .player-range::-moz-range-track {
     height: 4px;
     border-radius: 2px;
-    background: #666;
+    background: var(--gris-moyen);
 }
 
 .player .player-range::-moz-range-progress {
@@ -470,7 +449,7 @@ a:hover {
     padding: 0 12px;
     box-sizing: content-box;
     background-color: var(--noir);
-    border: 1px solid #333;
+    border: 1px solid var(--bordure-forte);
     border-radius: 6px;
     height: 32px;
 }
@@ -496,7 +475,7 @@ a:hover {
     min-width: 190px;
     padding: 4px;
     background-color: var(--noir);
-    border: 1px solid #333;
+    border: 1px solid var(--bordure-forte);
     border-radius: 6px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
 }
@@ -544,7 +523,7 @@ a:hover {
 }
 
 .player .tracklist li {
-    border-bottom: 1px solid #1a1a1a;
+    border-bottom: 1px solid var(--bordure);
     transition: background 0.2s, color 0.2s;
 }
 
@@ -668,13 +647,13 @@ a:hover {
 
 .concert {
     display: flex;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     padding: 12px 15px;
-    border-bottom: 1px solid #1a1a1a;
+    border-bottom: 1px solid var(--bordure);
     transition: background-color 0.2s;
 }
 
@@ -687,7 +666,7 @@ a:hover {
     font-weight: 400;
     font-size: 1.2rem;
     text-transform: uppercase;
-    color: var(--gris);
+    color: var(--blanc);
     text-align: left;
     white-space: nowrap;
 }
@@ -695,7 +674,7 @@ a:hover {
 .concert .lieu {
     flex: 1;
     font-size: 1.2rem;
-    color: var(--gris);
+    color: var(--blanc);
     text-align: center;
     white-space: nowrap;
     overflow: hidden;
@@ -705,7 +684,7 @@ a:hover {
 .concert .ville {
     flex: 0 0 auto;
     font-size: 1.2rem;
-    color: var(--gris);
+    color: var(--blanc);
     text-align: right;
     white-space: nowrap;
 }
