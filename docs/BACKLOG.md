@@ -27,6 +27,7 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 
 ## Press kit
 - Real `RC_Presentation.pdf` and stage plan PDF (both links on `/epk` are broken).
+- Decide whether the home page should link to `/epk` (no page links to it today).
 - `/epk` has four `h1`; fixing the levels needs CSS changes.
 
 ## CSS and code
