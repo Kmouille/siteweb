@@ -4,7 +4,7 @@
     {
       "id": "une-place",
       "title": "Une place",
-      "cover": "images/photos/RC-pochette-2em.png",
+      "cover": "images/photos/pochette-une-place.webp",
       "tracks": [
         { "title": "Réponds-moi", "file": "media/music/reponds-moi.mp3" },
         { "title": "Des yeux", "file": "media/music/des-yeux.mp3" },

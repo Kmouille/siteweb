@@ -32,6 +32,9 @@
             image.src = photo;
             image.alt = `Photo ${index + 1} sur ${photoCount} du groupe Rosacanine`;
             image.id = index;
+            // La première photo est visible tout de suite, les autres ne se chargent que lorsqu'on s'en approche.
+            image.loading = index === 0 ? 'eager' : 'lazy';
+            if (index === 0) image.fetchPriority = 'high';
             image.classList.add('slide');
             slider.appendChild(image);
 

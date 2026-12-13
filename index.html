@@ -13,9 +13,9 @@
     <meta property="og:title" content="Rosacanine | Site officiel du groupe de rock français">
     <meta property="og:description" content="Site officiel de Rosacanine, groupe de rock français de Toulouse. Écoutez les EP « Une place » et « D'un trait » et retrouvez les prochains concerts.">
     <meta property="og:url" content="https://rosacanine.fr/">
-    <meta property="og:image" content="https://rosacanine.fr/images/photos/RC-photo-bio-new.jpg">
-    <meta property="og:image:width" content="1332">
-    <meta property="og:image:height" content="1332">
+    <meta property="og:image" content="https://rosacanine.fr/images/photos/og-groupe.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
     <meta property="og:image:alt" content="Portrait du groupe Rosacanine">
     <meta name="twitter:card" content="summary">
       
@@ -37,7 +37,7 @@
       "@type": "MusicGroup",
       "name": "Rosacanine",
       "url": "https://rosacanine.fr/",
-      "image": "https://rosacanine.fr/images/photos/RC-photo-bio-new.jpg",
+      "image": "https://rosacanine.fr/images/photos/og-groupe.jpg",
       "genre": "Rock",
       "foundingDate": "2023-03",
       "foundingLocation": { "@type": "Place", "name": "Toulouse, France" },
@@ -105,9 +105,9 @@
                     <div class="bio-photo">
                         <picture>
                             <!-- Photo pour smartphone (écrans <= 600px) -->
-                            <source media="(max-width: 600px)" srcset="images/photos/bio2.jpg">
+                            <source media="(max-width: 600px)" srcset="images/photos/bio-mobile.webp" width="1000" height="999">
                             <!-- Photo par défaut pour ordinateur / tablette -->
-                            <img src="images/photos/Bio.jpg" alt="Portrait du groupe Rosacanine" class="hero-img">
+                            <img src="images/photos/bio-desktop.webp" alt="Portrait du groupe Rosacanine" class="hero-img" width="1000" height="1500" fetchpriority="high">
                         </picture>
                     </div>
                     
@@ -167,10 +167,10 @@
                 <div class="video-wrap">
                     <div class="video-main">
                         <div class="youtube-facade" data-id="xeBsfkXbw5A">
-                            <img src="images/photos/miniatureyt.png" 
+                            <img src="images/photos/video-1.webp"
                                  alt="Rosacanine - Cliquez pour lire la vidéo"
-                                 width="480" height="360"
-                                 loading="lazy">
+                                 width="960" height="540"
+                                 loading="lazy" decoding="async">
                             <svg class="play-btn" viewBox="0 0 68 48" aria-hidden="true"><use href="#yt-play"/></svg>
                         </div>
                     </div>
@@ -179,10 +179,10 @@
                 <div class="video-wrap">
                     <div class="video-main">
                         <div class="youtube-facade" data-id="cwAK9yIlCEs">
-                            <img src="images/photos/miniatureyt2.png"
+                            <img src="images/photos/video-2.webp"
                                  alt="Rosacanine - Cliquez pour lire la vidéo"
-                                 width="480" height="360"
-                                 loading="lazy">
+                                 width="960" height="510"
+                                 loading="lazy" decoding="async">
                             <svg class="play-btn" viewBox="0 0 68 48" aria-hidden="true"><use href="#yt-play"/></svg>
                         </div>
                     </div>
@@ -197,7 +197,7 @@
             <div class="sticky-player">
                 <div class="player" id="player">
                     <div class="cover">
-                        <img id="player-cover" alt="">
+                        <img id="player-cover" alt="" width="700" height="700" decoding="async">
                     </div>
 
                     <audio id="audioPlayer" preload="metadata"></audio>
