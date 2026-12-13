@@ -67,8 +67,12 @@ em {
   transition: all 0.2s ease;
 }
 
-.indicator:hover {
-  background-color: rgba(240, 128, 128, 0.75);
+/* Survol : seulement sur les appareils qui ont une souris. Sur téléphone, le dernier point touché
+   resterait coloré (survol "collant") et se confondrait avec le point actif. */
+@media (hover: hover) {
+  .indicator:hover {
+    background-color: rgba(240, 128, 128, 0.75);
+  }
 }
 
 .indicator.active {
@@ -103,9 +107,11 @@ button.nav-btn {
   stroke-linejoin: round;
 }
 
-.nav-btn:hover {
-  color: rgba(240, 128, 128, 1);
-  top: 48%;
+@media (hover: hover) {
+  .nav-btn:hover {
+    color: rgba(240, 128, 128, 1);
+    top: 48%;
+  }
 }
 
 #gonext-btn {
