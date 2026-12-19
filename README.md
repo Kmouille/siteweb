@@ -6,7 +6,16 @@ https://rosacanine.fr · site statique (HTML, CSS, JavaScript), sans build. Audi
 
 ### Concerts : `content/concerts.json`
 
-Les concerts des années précédentes sont dans `content/concerts-archive.json` (même format, non proposé dans le CMS). Une fois par an, y déplacer les concerts de l'année écoulée. Le site lit les deux fichiers.
+Les concerts passés sont rangés dans `content/concerts-archive.json` (même format, non proposé dans le CMS). Le site lit les deux fichiers.
+Pour garder la liste courte et triée, de temps en temps (en local, après `git pull`) :
+
+```
+python3 scripts/archive_concerts.py --simuler    # voir ce qui serait déplacé
+python3 scripts/archive_concerts.py              # déplacer les concerts déjà passés, puis trier
+node --test test/                                # contrôle, puis commit et push
+```
+
+`--avant 2027-01-01` archive tout ce qui finit avant cette date (pour garder les concerts récents, choisir une date plus ancienne). Rien à installer.
 
 Une ligne par concert :
 
