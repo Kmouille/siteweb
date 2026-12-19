@@ -216,6 +216,13 @@
                 <div class="player" id="player">
                     <div class="cover">
                         <img id="player-cover" alt="" width="700" height="700" decoding="async">
+                        <!-- Flèches de choix de l'album : visibles seulement avec plusieurs albums (js/player.js) -->
+                        <button type="button" class="nav-btn album-nav" id="album-prev" hidden aria-label="Album précédent">
+                            <svg viewBox="0 0 512 512" aria-hidden="true"><polyline points="328 112 184 256 328 400"/></svg>
+                        </button>
+                        <button type="button" class="nav-btn album-nav" id="album-next" hidden aria-label="Album suivant">
+                            <svg viewBox="0 0 512 512" aria-hidden="true"><polyline points="184 112 328 256 184 400"/></svg>
+                        </button>
                     </div>
 
                     <!-- Points de choix de l'album : ajoutés par js/player.js quand content/player.json a plusieurs albums -->

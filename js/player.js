@@ -5,7 +5,7 @@
 //   cover    image carrée de la pochette
 //   tracks   morceaux dans l'ordre d'écoute (la numérotation 01, 02... est automatique)
 //
-// Avec plusieurs albums, des points sous la pochette (comme ceux du carrousel de photos) permettent d'en changer (un seul album : aucun point).
+// Avec plusieurs albums, des points sous la pochette et des flèches sur ses bords (comme dans le carrousel de photos) permettent d'en changer (un seul album : aucun point).
 //
 // Les boutons, la barre de position et le volume sont dans index.html et stylés dans home.css.
 // L'élément <audio> ne sert que de moteur : ses commandes natives sont masquées.
@@ -141,6 +141,8 @@
         const audio = byId('audioPlayer');
         const list = byId('trackList');
         const albumButtons = byId('player-albums');
+        const albumPrevious = byId('album-prev');
+        const albumNext = byId('album-next');
         const playButton = byId('player-play');
         const previousButton = byId('player-prev');
         const nextButton = byId('player-next');
@@ -194,6 +196,10 @@
                 button.classList.toggle('active', isShown);
                 button.setAttribute('aria-pressed', String(isShown));
             });
+            // Flèches sur la pochette : comme dans le carrousel, cachées aux deux bouts de la liste
+            const albumIndex = albums.indexOf(album);
+            if (albumPrevious) albumPrevious.hidden = albumIndex <= 0;
+            if (albumNext) albumNext.hidden = albumIndex >= albums.length - 1;
 
             list.textContent = '';
             items = album.tracks.map((track, index) => {
@@ -231,6 +237,9 @@
                 albumButtons.appendChild(button);
             });
         }
+
+        if (albumPrevious) albumPrevious.addEventListener('click', () => showAlbum(albums[albums.indexOf(album) - 1]));
+        if (albumNext) albumNext.addEventListener('click', () => showAlbum(albums[albums.indexOf(album) + 1]));
 
         // Lecture, pause, précédent, suivant
         playButton.addEventListener('click', () => {

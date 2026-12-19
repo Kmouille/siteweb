@@ -269,6 +269,7 @@ button.indicator {
 }
 
 .player .cover {
+    position: relative;
     width: 100%;
     max-width: 220px;
     margin: 0 auto;
@@ -712,7 +713,8 @@ button.indicator {
     background-color: var(--rose);
 }
 
-/* Flèches posées sur les bords de la photo (cachées sur tablette et téléphone, où l'on fait glisser) */
+/* Flèches posées sur les bords de la photo. Elles servent aussi pour les albums du lecteur (.album-nav).
+   Cachées sur tablette et téléphone pour le carrousel, où l'on fait glisser. */
 .nav-btn {
     position: absolute;
     top: calc(50% - 20px);
@@ -752,6 +754,29 @@ button.indicator {
 
 #gonext-btn {
     right: 12px;
+}
+
+/* Sur la pochette : plus petites, centrées en hauteur, et toujours visibles (pas de glissement sur la pochette).
+   Flèche blanche sur fond sombre : le rose se perdrait dans les pochettes roses. */
+.player .album-nav {
+    top: 50%;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.65);
+    color: var(--blanc);
+}
+
+.player .album-nav svg {
+    width: 20px;
+    height: 20px;
+}
+
+.player #album-prev {
+    left: 6px;
+}
+
+.player #album-next {
+    right: 6px;
 }
 
 /* ═══════════════════════════════════════════
@@ -888,7 +913,7 @@ button.indicator {
         position: static;
     }
 
-    .nav-btn {
+    .slider-wrap .nav-btn {
         display: none;
     }
 
