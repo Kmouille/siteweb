@@ -52,13 +52,11 @@ content:
       - name: short
         label: Texte court (toujours visible)
         type: text
-        list: true
-        description: Un élément de la liste = un paragraphe. Écrire RosaCanine en texte simple (le C rose est ajouté par le site)
+        description: Un retour à la ligne = un nouveau paragraphe. Écrire RosaCanine en texte simple (le C rose est ajouté par le site)
       - name: more
         label: Suite (après le bouton +)
         type: text
-        list: true
-        description: Un élément de la liste = un paragraphe
+        description: Un retour à la ligne = un nouveau paragraphe
 
   - name: player
     label: Lecteur (albums et morceaux)

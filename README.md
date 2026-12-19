@@ -29,7 +29,7 @@ Une ligne par concert :
 
 ### Bio : `content/bio.json`
 
-`short` (toujours visible) et `more` (suite) pour l'accueil. Un élément de liste = un paragraphe.
+`short` (toujours visible) et `more` (suite) pour l'accueil : un seul texte chacun, un retour à la ligne (`\n` dans le JSON) = un nouveau paragraphe. Dans le CMS, on tape simplement le texte et on passe à la ligne.
 Écrire `RosaCanine` en texte simple : le C rose est ajouté par le site.
 
 ### Lecteur de musique : `content/player.json`
