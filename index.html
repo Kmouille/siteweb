@@ -197,7 +197,6 @@
                 </div>
                 <div class="slider-wrap">
                     <div class="slider"></div>
-                    <div class="slider__indicators"></div>
                     <button type="button" class="nav-btn" id="goback-btn" hidden aria-label="Photo précédente">
                         <svg viewBox="0 0 512 512" aria-hidden="true"><polyline points="328 112 184 256 328 400"/></svg>
                     </button>
@@ -205,6 +204,7 @@
                         <svg viewBox="0 0 512 512" aria-hidden="true"><polyline points="184 112 328 256 184 400"/></svg>
                     </button>
                 </div>
+                <div class="dots" id="photo-dots"></div>
             </section>
         </div>
 
@@ -226,7 +226,7 @@
                     </div>
 
                     <!-- Points de choix de l'album : ajoutés par js/player.js quand content/player.json a plusieurs albums -->
-                    <div class="slider__indicators player-albums" id="player-albums" role="group" aria-label="Choisir l'album"></div>
+                    <div class="dots" id="player-albums" role="group" aria-label="Choisir l'album"></div>
 
                     <audio id="audioPlayer" preload="metadata"></audio>
 

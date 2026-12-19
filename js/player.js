@@ -228,7 +228,7 @@
             albums.forEach((choice) => {
                 const button = document.createElement('button');
                 button.type = 'button';
-                button.className = 'indicator';
+                button.className = 'dot';
                 button.dataset.albumId = choice.id;
                 button.setAttribute('aria-label', `Album ${choice.title}`);
                 button.addEventListener('click', () => {
