@@ -22,7 +22,7 @@ images (JPEG, because Facebook and WhatsApp do not read WebP reliably). Original
 Names: lowercase, no spaces, no accents.
 
 ## `images/hd/`
-The "Une place" cover, band photos and the home portraits, about 11 MB in total, never loaded by the pages. Delete the ones
+Covers of both EPs, band photos and the home portraits, about 13 MB in total, never loaded by the pages. Delete the ones
 you do not want to keep: Git history still has them. A "Photos HD" download list is a possible follow-up
 (see `docs/BACKLOG.md`).
 
@@ -32,6 +32,7 @@ you do not want to keep: Git history still has them. A "Photos HD" download list
 | `bio-desktop.webp` | 1000x1500 | home hero (from `hd/bio.jpg`) |
 | `bio-mobile.webp` | 1000x999 | home hero up to 600 px wide |
 | `pochette-une-place.webp` | 700x700 | player cover |
+| `pochette-d-un-trait.webp` | 800x800 | player cover (second album, not shown while `active` is "une-place") |
 | `video-1.webp`, `video-2.webp` | 960 wide | video thumbnails |
 | `rc-*.webp` | 1600 wide | home carousel, list in `content/photos.json` |
 | `logo/*.webp` | 400 wide | platform logos under the player |
