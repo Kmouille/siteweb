@@ -18,7 +18,7 @@ Une ligne par concert :
 
 ### Bio : `content/bio.json`
 
-`short` et `more` pour l'accueil, `epk` pour le dossier de presse. Un élément de liste = un paragraphe.
+`short` (toujours visible) et `more` (suite) pour l'accueil. Un élément de liste = un paragraphe.
 Écrire `RosaCanine` en texte simple : le C rose est ajouté par le site.
 
 ### Lecteur de musique : `content/player.json`
@@ -44,7 +44,11 @@ Une ligne par concert :
 - `cover` : image carrée de la pochette. `file` : le MP3, à déposer dans `media/music/` (noms en minuscules, sans espace ni accent).
 - `active` : l'`id` de l'album affiché. Pour proposer un autre EP : ajouter un bloc dans `albums`, puis changer `active`.
 
-### Photos du carrousel de l'EPK : `content/photos.json`
+### Liens des plateformes d'écoute
+
+Sous le lecteur, dans `index.html`, bloc `<nav class="plateformes">` : une ligne `<li>` par plateforme (adresse du lien dans `href`).
+
+### Photos du carrousel (section Photos) : `content/photos.json`
 
 Une liste de chemins d'images, dans l'ordre d'affichage : `"images/photos/RC-E.png",` (virgule à la fin de chaque ligne sauf la dernière).
 Déposer la photo dans `images/photos/`, puis l'ajouter à la liste.
@@ -66,7 +70,7 @@ python3 serve.py                   # Windows : py serve.py
 ```
 
 Ouvrir http://localhost:8000 (arrêt : `Ctrl+C`). Ne pas ouvrir `index.html` par double-clic.
-Autres pages : `/musique`, `/epk`. `serve.py` (et non `python -m http.server`) permet de se positionner dans un morceau.
+Le site tient sur une seule page. `serve.py` (et non `python -m http.server`) permet de se positionner dans un morceau.
 Alternative : extension VS Code "Live Server" (port 5501 déjà réglé).
 
 À contrôler : concerts et bio affichés, bouton **+** de la bio (téléphone) et des concerts passés, vidéos, lecteur audio (clic sur un titre, barre de position), console (F12) sans erreur rouge.

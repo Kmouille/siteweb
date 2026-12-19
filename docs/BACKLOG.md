@@ -12,11 +12,9 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - **Pages CMS** (`.pages.yml`) with forms for `concerts.json`, `bio.json` and `player.json`. Each editor needs a GitHub
   account with write access.
 - Home bio still says "un nouvel EP est annoncé" although "Une place" is out.
-- `/musique` lists only "D'un trait", not "Une place".
 
 ## Images
-- Optional: a "Photos HD" download list on `/epk` using the files in `images/hd/` (press kits usually offer one).
-- The 2nd carousel photo (16:9) is stretched to the 4:3 slide height (already so before the image work). Choose `object-fit: cover` (crop) or `contain` (bars).
+- Optional: a "Photos HD" download list using the files in `images/hd/` (press kits usually offer one).
 
 ## Repositories and deployment
 - Archive `data`, `ep` and `Test-Site` on GitHub and unpublish their Pages (nothing in this repository depends on them).
@@ -27,9 +25,9 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - Google Analytics has no consent banner (accepted risk for now).
 
 ## Press kit
-- Real `RC_Presentation.pdf` and `RC_plan_scene_fiche_tech.pdf` at the site root (both links on `/epk` give a 404 until then).
-- Decide whether the home page should link to `/epk` (no page links to it today).
-- `/epk` has four `h1`; fixing the levels needs CSS changes.
+- The `/epk` and `/musique` pages were removed (photos and platform links now live on the home page). Their press bio, booking contact and PDF links are gone; Git history has them (`git show 3b82d5e:epk.html`).
+- If a press kit comes back: `RC_Presentation.pdf` and `RC_plan_scene_fiche_tech.pdf` never existed in the repository.
+- Old addresses `/epk` and `/musique` now give a 404; add a redirect page if external links still use them.
 
 ## CSS and code
 - Optional GitHub Action running `node --test test/` on each push.

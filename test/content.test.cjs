@@ -66,8 +66,8 @@ test('les données structurées ne contiennent que les concerts à venir', () =>
     assert.strictEqual(events[0].location.address, 'Toulouse (31)');
 });
 
-test('content/bio.json contient les trois blocs de texte', () => {
-    ['short', 'more', 'epk'].forEach((key) => {
+test('content/bio.json contient les deux blocs de texte', () => {
+    ['short', 'more'].forEach((key) => {
         assert.ok(Array.isArray(bio[key]) && bio[key].length > 0, `bloc "${key}" absent ou vide`);
         bio[key].forEach((text) => assert.ok(typeof text === 'string' && text.trim() !== ''));
     });
@@ -158,4 +158,11 @@ test('aucun tiret long (cadratin ou demi-cadratin) dans le site', () => {
                 });
             });
     });
+});
+
+test("index.html ne pointe vers aucun fichier local manquant", () => {
+    const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const links = [...html.matchAll(/(?:src|href|srcset)="([^"#:]+)"/g)].map((match) => match[1]);
+    assert.ok(links.length > 0);
+    links.forEach((link) => assert.ok(fs.existsSync(path.join(root, link)), `fichier introuvable : ${link}`));
 });

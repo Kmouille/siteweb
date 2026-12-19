@@ -66,8 +66,7 @@ a:hover {
     justify-content: center;
 }
 
-.hero-social a,
-.lien-music a {
+.hero-social a {
     width: 38px;
     height: 38px;
     display: flex;
@@ -75,8 +74,7 @@ a:hover {
     transition: transform 0.2s, opacity 0.3s;
 }
 
-.hero-social a:hover,
-.lien-music a:hover {
+.hero-social a:hover {
     transform: scale(1.2);
     opacity: 0.8;
 }
@@ -543,10 +541,43 @@ a:hover {
     border-left: 3px solid var(--rose);
 }
 
-.lien-music {
-    display: flex;
+/* ═══════════════════════════════════════════
+   PLATEFORMES D'ÉCOUTE (sous le lecteur)
+   ═══════════════════════════════════════════ */
+.plateformes {
     margin-top: 30px;
+    text-align: center;
+}
+
+.plateformes p {
+    margin-bottom: 14px;
+    color: var(--rose);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.plateformes ul {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
+    align-items: center;
+    gap: 16px 24px;
+    list-style: none;
+}
+
+.plateformes a {
+    display: block;
+    transition: opacity 0.3s;
+}
+
+.plateformes a:hover {
+    opacity: 0.5;
+}
+
+.plateformes img {
+    width: 96px;
+    height: auto;
 }
 
 /* ═══════════════════════════════════════════
@@ -594,6 +625,122 @@ a:hover {
     width: 100%;
     height: 100%;
     border: none;
+}
+
+/* ═══════════════════════════════════════════
+   PHOTOS (carrousel, photos dans content/photos.json)
+   ═══════════════════════════════════════════ */
+.slider-wrap {
+    position: relative;
+    margin-top: 20px;
+}
+
+.slider {
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .slider {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Toutes les photos au format 4/3 : la photo 16/9 est recadrée sur les côtés au lieu d'être déformée */
+.slide {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+.slider::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.slider__indicators {
+    display: flex;
+    justify-content: center;
+    padding: 5px 0;
+}
+
+.indicator {
+    position: relative;
+    height: 8px;
+    width: 8px;
+    border-radius: 4px;
+    background-color: var(--gris-moyen);
+    margin: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+}
+
+/* Zone de toucher agrandie (16 x 32 px) sans changer l'aspect des points */
+.indicator::after {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
+}
+
+/* Survol : seulement sur les appareils qui ont une souris. Sur téléphone, le dernier point touché
+   resterait coloré (survol "collant") et se confondrait avec le point actif. */
+@media (hover: hover) {
+    .indicator:hover {
+        background-color: var(--rose-hover);
+    }
+}
+
+/* Point actif : rose plein et allongé (la forme le distingue, pas seulement la couleur) */
+.indicator.active {
+    width: 20px;
+    background-color: var(--rose);
+}
+
+/* Flèches posées sur les bords de la photo (cachées sur tablette et téléphone, où l'on fait glisser) */
+.nav-btn {
+    position: absolute;
+    top: calc(50% - 20px);
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--rose);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.nav-btn svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 48px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+    .nav-btn:hover {
+        opacity: 0.8;
+    }
+}
+
+#goback-btn {
+    left: 12px;
+}
+
+#gonext-btn {
+    right: 12px;
 }
 
 /* ═══════════════════════════════════════════
@@ -728,6 +875,10 @@ a:hover {
 
     .sticky-player {
         position: static;
+    }
+
+    .nav-btn {
+        display: none;
     }
 
     .bio-grid {

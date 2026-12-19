@@ -1,4 +1,4 @@
-// Carrousel de photos de la page EPK : la liste des photos est dans content/photos.json (ordre d'affichage).
+// Carrousel de photos de la page d'accueil : la liste des photos est dans content/photos.json (ordre d'affichage).
 (() => {
     const slider = document.querySelector('.slider');
     const indicators = document.querySelector('.slider__indicators');
@@ -32,9 +32,10 @@
             image.src = photo;
             image.alt = `Photo ${index + 1} sur ${photoCount} du groupe Rosacanine`;
             image.id = index;
-            // La première photo est visible tout de suite, les autres ne se chargent que lorsqu'on s'en approche.
-            image.loading = index === 0 ? 'eager' : 'lazy';
-            if (index === 0) image.fetchPriority = 'high';
+            // Le carrousel est en bas de page : les photos ne se chargent que lorsqu'on s'en approche.
+            image.loading = 'lazy';
+            image.width = 1600;
+            image.height = 1200;
             image.classList.add('slide');
             slider.appendChild(image);
 

@@ -5,10 +5,10 @@ images (JPEG, because Facebook and WhatsApp do not read WebP reliably). Original
 
 ## What was done (December 2026)
 - First display weight, measured in headless Chrome with cache off: home 7.3 MB to 0.2 MB, `/epk` 10.1 MB to 0.6 MB,
-  `/musique` 2.1 MB to 0.07 MB.
+  `/musique` 2.1 MB to 0.07 MB (both pages were later merged into the home page).
 - Every `<img>` has `width` and `height`, so the page does not jump while images load.
-- Below the fold: `loading="lazy"` and `decoding="async"`. Top of the page: `fetchpriority="high"` on the home hero,
-  the first carousel photo and the `/musique` cover.
+- Below the fold: `loading="lazy"` and `decoding="async"`. Top of the page: `fetchpriority="high"` on the home hero.
+  The carousel is at the bottom of the home page, so all its photos are lazy.
 - Colour profiles (Display P3) are converted to sRGB by `scripts/convert_image.py`.
 
 ## Adding or replacing an image
@@ -23,7 +23,7 @@ Names: lowercase, no spaces, no accents.
 
 ## `images/hd/`
 Covers of both EPs, band photos and the home portrait, 12.7 MB in total, never loaded by the pages. Delete the ones
-you do not want to keep: Git history still has them. A "Photos HD" download list on `/epk` is a possible follow-up
+you do not want to keep: Git history still has them. A "Photos HD" download list is a possible follow-up
 (see `docs/BACKLOG.md`).
 
 ## Sizes used
@@ -31,9 +31,8 @@ you do not want to keep: Git history still has them. A "Photos HD" download list
 | --- | --- | --- |
 | `bio-desktop.webp` | 1000x1500 | home hero (from `hd/bio.jpg`) |
 | `bio-mobile.webp` | 1000x999 | home hero up to 600 px wide |
-| `pochette-une-place.webp` | 700x700 | player cover, `/epk` |
-| `pochette-d-un-trait.webp` | 800x800 | `/musique`, `/epk` |
+| `pochette-une-place.webp` | 700x700 | player cover |
 | `video-1.webp`, `video-2.webp` | 960 wide | video thumbnails |
-| `rc-*.webp` | 1600 wide | `/epk` carousel, list in `content/photos.json` |
-| `logo/*.webp` | 400 wide | platform logos on `/musique` |
-| `og-groupe.jpg`, `og-d-un-trait.jpg` | 1200x1200 | link previews (Open Graph) |
+| `rc-*.webp` | 1600 wide | home carousel, list in `content/photos.json` |
+| `logo/*.webp` | 400 wide | platform logos under the player |
+| `og-groupe.jpg` | 1200x1200 | link previews (Open Graph) |

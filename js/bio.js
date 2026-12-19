@@ -1,18 +1,15 @@
-// Biographie : les textes sont dans content/bio.json (un seul endroit pour l'accueil et le dossier de presse).
-// Dans le JSON, le nom du groupe s'écrit simplement "RosaCanine" : le C est coloré ici.
+// Biographie : les textes sont dans content/bio.json.
+// Dans le JSON, le nom du groupe s'écrit simplement "RosaCanine" : le C rose est ajouté ici.
 //
-// Dans le HTML, un élément avec data-bio="short" (ou "more", "epk") reçoit les paragraphes correspondants.
-//   data-brand-tag    balise qui entoure le C (défaut : span)
-//   data-brand-class  classe de cette balise (défaut : accent)
-//   data-bio-mode     "br" : un seul <p>, paragraphes séparés par une ligne vide (<br><br>)
+// Dans le HTML, un élément avec data-bio="short" (ou "more") reçoit les paragraphes correspondants.
 (() => {
     const brandName = 'RosaCanine';
 
-    function appendWithBrand(parent, text, brandTag, brandClass) {
+    function appendWithBrand(parent, text) {
         text.split(brandName).forEach((part, index) => {
             if (index > 0) {
-                const letter = document.createElement(brandTag);
-                if (brandClass) letter.className = brandClass;
+                const letter = document.createElement('span');
+                letter.className = 'accent';
                 letter.textContent = 'C';
                 parent.append('Rosa', letter, 'anine');
             }
@@ -21,23 +18,10 @@
     }
 
     function fillBio(element, paragraphs) {
-        const brandTag = element.dataset.brandTag || 'span';
-        const brandClass = element.hasAttribute('data-brand-tag') ? element.dataset.brandClass : 'accent';
         element.textContent = '';
-
-        if (element.dataset.bioMode === 'br') {
-            const single = document.createElement('p');
-            paragraphs.forEach((text, index) => {
-                if (index > 0) single.append(document.createElement('br'), document.createElement('br'));
-                appendWithBrand(single, text, brandTag, brandClass);
-            });
-            element.appendChild(single);
-            return;
-        }
-
         paragraphs.forEach((text) => {
             const paragraph = document.createElement('p');
-            appendWithBrand(paragraph, text, brandTag, brandClass);
+            appendWithBrand(paragraph, text);
             element.appendChild(paragraph);
         });
     }
