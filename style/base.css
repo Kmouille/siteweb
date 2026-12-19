@@ -1,0 +1,58 @@
+/* Base du site : couleurs, remise à zéro, fond noir, police, accessibilité.
+   index.html charge ce fichier, puis fonts.css, puis home.css.
+
+   Points de rupture utilisés dans le site : 992 px (tablette) et 600 px (téléphone), plus 400 px pour le lecteur.
+   Les feuilles sont écrites pour grand écran, les @media (max-width: ...) ne contiennent que les différences.
+   Exception : les lignes de concerts de l'accueil sont écrites pour téléphone, puis élargies à partir de 601 px. */
+
+:root {
+    color-scheme: dark;
+
+    --rose: #FF008C;
+    --rose-hover: #cc006f;
+    --noir: #000000;
+    --noir-alt: #070707;
+    --blanc: #ffffff;
+    --gris-clair: #cccccc;
+    --gris-moyen: #666666;
+    --bordure: #1a1a1a;
+    --bordure-forte: #333333;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Oswald', Arial, sans-serif;
+    font-weight: 300;
+    color: var(--blanc);
+    background-color: var(--noir);
+}
+
+/* Les titres gardent la même graisse légère que le texte (pas de gras par défaut) */
+h1,
+h2,
+h3 {
+    font-weight: inherit;
+}
+
+/* Contour visible quand on navigue au clavier, jamais au clic */
+:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 2px;
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

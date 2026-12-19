@@ -1,0 +1,959 @@
+/* ═══════════════════════════════════════════
+   ROSACANINE - Page d'accueil
+   Couleurs, reset, police et fond noir : voir base.css
+   ═══════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-top: 170px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s, opacity 0.3s;
+}
+
+a:hover {
+    opacity: 0.8;
+}
+
+/* ─── HEADER FIXE ─── */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--noir);
+    padding: 15px 0 10px 0;
+    text-align: center;
+}
+
+.header .wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header-logo img {
+    height: 70px;
+    width: auto;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.hero-social {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.hero-social a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s, opacity 0.3s;
+}
+
+.hero-social a:hover {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════
+   LAYOUT GLOBAL (2/3 GAUCHE - 1/3 DROITE STICKY)
+   ═══════════════════════════════════════════ */
+.page-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 20px 60px 20px;
+    gap: 40px;
+}
+
+.main-column {
+    flex: 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.sidebar-column {
+    flex: 1;
+    min-width: 280px;
+    max-width: 360px;
+}
+
+/* FIXATION DU LECTEUR EN STICKY */
+.sticky-player {
+    position: sticky;
+    top: 200px;
+}
+
+/* ═══════════════════════════════════════════
+   TITRES & TYPOGRAPHIE
+   ═══════════════════════════════════════════ */
+.titre,
+.titre2 {
+    display: flex;
+    align-items: center;
+    font-size: 2rem;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rose);
+}
+
+.titre2 {
+    justify-content: center;
+    gap: 12px;
+}
+
+.accent {
+    color: var(--rose);
+    font-style: normal;
+}
+
+/* Titres de section : balises h1/h2 pour la structure, avec l'apparence du texte voisin */
+.header-title,
+.titre h2,
+.titre2 h2 {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+}
+
+.concerts-empty {
+    grid-column: 1 / -1;
+    padding: 20px;
+    text-align: center;
+    color: var(--gris-clair);
+}
+
+/* Texte lisible par les lecteurs d'écran et les moteurs de recherche, invisible à l'écran */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION BIOGRAPHIE (GRILLE PHOTO + TEXTE)
+   ═══════════════════════════════════════════ */
+.bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.bio-photo .hero-img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Style unifié des boutons toggle */
+.btn-toggle {
+    background: transparent;
+    border: 2px solid var(--rose);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-toggle:hover {
+    background-color: var(--rose);
+    transform: scale(1.1);
+}
+
+.toggle-icon {
+    width: 16px;
+    height: 16px;
+    stroke: var(--rose);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transition: stroke 0.25s ease, transform 0.3s ease;
+}
+
+.btn-toggle:hover .toggle-icon {
+    stroke: var(--noir);
+}
+
+/* Animation du signe + vers - */
+.toggle-icon .icon-v {
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+/* État actif (bouton déplié) */
+.btn-toggle.active .toggle-icon .icon-v {
+    transform: rotate(90deg);
+    opacity: 0;
+}
+
+/* --- AFFICHAGE BIOGRAPHIE PAR DÉFAUT (ORDINATEUR) --- */
+#bio-toggle {
+    display: none; /* Le bouton '+' est masqué sur ordinateur */
+}
+
+.bio-content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.bio-suite {
+    display: block; /* La bio est affichée entièrement par défaut sur ordinateur */
+}
+
+/* ═══════════════════════════════════════════
+   LECTEUR AUDIO STICKY (COLONNE DROITE)
+   ═══════════════════════════════════════════ */
+.player {
+    background-color: var(--noir-alt);
+    padding: 20px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.player .cover {
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+    aspect-ratio: 1 / 1; /* réserve la place avant le chargement de la pochette */
+}
+
+.player .cover img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--rose) 20%, transparent);
+}
+
+/* Commandes du lecteur : l'élément <audio> reste caché, js/player.js pilote ces boutons */
+.player audio {
+    display: none;
+}
+
+.player .controls {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.player .control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--blanc);
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.player .control svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.player .control:hover:not(:disabled) {
+    color: var(--rose);
+}
+
+.player .control:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.player .control-play {
+    background-color: var(--rose);
+    color: var(--noir);
+}
+
+.player .control-play:hover:not(:disabled) {
+    background-color: var(--rose-hover);
+    color: var(--noir);
+}
+
+.player .control-play .icon-pause,
+.player .control-play.is-playing .icon-play {
+    display: none;
+}
+
+.player .control-play.is-playing .icon-pause {
+    display: block;
+}
+
+.player .control:focus-visible,
+.player .player-range:focus-visible,
+.player .tracklist button:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: 2px;
+}
+
+.player .player-time {
+    flex: 0 0 auto;
+    margin-left: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    color: var(--gris-clair);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Barres de position et de volume : fond gris, partie jouée en rose (--fill est réglé par js/player.js) */
+.player .player-seek {
+    margin: 0 4px;
+    flex: 1 1 0;
+    min-width: 40px;
+}
+
+.player .player-range {
+    --fill: 0%;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.player .player-range::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--rose) var(--fill), var(--gris-moyen) var(--fill));
+}
+
+.player .player-range::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--gris-moyen);
+}
+
+.player .player-range::-moz-range-progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--rose);
+}
+
+.player .player-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rose);
+}
+
+.player .player-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rose);
+}
+
+/* Volume : le curseur apparaît au survol ou au focus du bouton haut-parleur */
+.player .player-volume {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.player .volume-popover {
+    position: absolute;
+    right: -6px;
+    bottom: 100%;
+    padding: 0 0 8px;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+.player .volume-popover .player-range {
+    display: block;
+    width: 110px;
+    padding: 0 12px;
+    box-sizing: content-box;
+    background-color: var(--noir);
+    border: 1px solid var(--bordure-forte);
+    border-radius: 6px;
+    height: 32px;
+}
+
+.player .player-volume:hover .volume-popover,
+.player .player-volume:focus-within .volume-popover {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+/* Menu "..." : un panneau avec le téléchargement */
+.player .player-menu {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.player .menu-panel {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 5;
+    min-width: 190px;
+    padding: 4px;
+    background-color: var(--noir);
+    border: 1px solid var(--bordure-forte);
+    border-radius: 6px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+}
+
+.player .menu-panel a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    color: var(--blanc);
+    white-space: nowrap;
+}
+
+.player .menu-panel a:hover {
+    background-color: color-mix(in srgb, var(--rose) 15%, transparent);
+    color: var(--rose);
+    opacity: 1;
+}
+
+.player .menu-panel a:focus-visible {
+    outline: 2px solid var(--rose);
+    outline-offset: -2px;
+}
+
+.player .control .icon-waves {
+    stroke: currentColor;
+}
+
+.player .control.is-muted .icon-waves {
+    display: none;
+}
+
+/* Écran très étroit : on garde la durée écoulée seule pour laisser de la place à la barre de position */
+@media (max-width: 400px) {
+    .player .player-time-total {
+        display: none;
+    }
+}
+
+.player .tracklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.player .tracklist li {
+    border-bottom: 1px solid var(--bordure);
+    transition: background 0.2s, color 0.2s;
+}
+
+.player .tracklist button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.player .tracklist li:last-child {
+    border-bottom: none;
+}
+
+.player .tracklist li em {
+    color: var(--rose);
+    font-style: normal;
+    font-weight: 600;
+}
+
+.player .tracklist li:hover {
+    background-color: color-mix(in srgb, var(--rose) 10%, transparent);
+}
+
+.player .tracklist li.active {
+    color: var(--rose);
+    font-weight: 600;
+    background-color: color-mix(in srgb, var(--rose) 15%, transparent);
+    border-left: 3px solid var(--rose);
+}
+
+/* ═══════════════════════════════════════════
+   PLATEFORMES D'ÉCOUTE (sous le lecteur)
+   ═══════════════════════════════════════════ */
+.plateformes {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.plateformes p {
+    margin-bottom: 14px;
+    color: var(--rose);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.plateformes ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 24px;
+    list-style: none;
+}
+
+.plateformes a {
+    display: block;
+    transition: opacity 0.3s;
+}
+
+.plateformes a:hover {
+    opacity: 0.5;
+}
+
+.plateformes img {
+    width: 96px;
+    height: auto;
+}
+
+/* ═══════════════════════════════════════════
+   VIDÉOS
+   ═══════════════════════════════════════════ */
+.video-wrap {
+    width: 100%;
+}
+
+.youtube-facade {
+    position: relative;
+    cursor: pointer;
+    aspect-ratio: 16 / 9;
+    background-color: var(--noir);
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.youtube-facade img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.youtube-facade .play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 68px;
+    height: 48px;
+    pointer-events: none;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.5));
+}
+
+.youtube-facade:hover .play-btn {
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+.youtube-facade iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* ═══════════════════════════════════════════
+   PHOTOS (carrousel, photos dans content/photos.json)
+   ═══════════════════════════════════════════ */
+.slider-wrap {
+    position: relative;
+    margin-top: 20px;
+}
+
+.slider {
+    display: flex;
+    overflow-x: scroll;
+    scroll-snap-type: x mandatory;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .slider {
+        scroll-behavior: smooth;
+    }
+}
+
+/* Toutes les photos au format 4/3 : la photo 16/9 est recadrée sur les côtés au lieu d'être déformée */
+.slide {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+.slider::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.slider__indicators {
+    display: flex;
+    justify-content: center;
+    padding: 5px 0;
+}
+
+.indicator {
+    position: relative;
+    height: 8px;
+    width: 8px;
+    border-radius: 4px;
+    background-color: var(--gris-moyen);
+    margin: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    transition: all 0.2s ease;
+}
+
+/* Zone de toucher agrandie (16 x 32 px) sans changer l'aspect des points */
+.indicator::after {
+    content: "";
+    position: absolute;
+    inset: -12px -4px;
+}
+
+/* Survol : seulement sur les appareils qui ont une souris. Sur téléphone, le dernier point touché
+   resterait coloré (survol "collant") et se confondrait avec le point actif. */
+@media (hover: hover) {
+    .indicator:hover {
+        background-color: var(--rose-hover);
+    }
+}
+
+/* Point actif : rose plein et allongé (la forme le distingue, pas seulement la couleur) */
+.indicator.active {
+    width: 20px;
+    background-color: var(--rose);
+}
+
+/* Flèches posées sur les bords de la photo (cachées sur tablette et téléphone, où l'on fait glisser) */
+.nav-btn {
+    position: absolute;
+    top: calc(50% - 20px);
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--rose);
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.nav-btn svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    margin: auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 48px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+    .nav-btn:hover {
+        opacity: 0.8;
+    }
+}
+
+#goback-btn {
+    left: 12px;
+}
+
+#gonext-btn {
+    right: 12px;
+}
+
+/* ═══════════════════════════════════════════
+   CONCERTS
+   Téléphone : une ligne par concert (la ville est tronquée si besoin).
+   Ordinateur (plus de 600 px) : tableau aux colonnes alignées.
+   ═══════════════════════════════════════════ */
+#concerts-avenir,
+#concerts-passes {
+    width: 100%;
+}
+
+.concert {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--bordure);
+    font-size: 0.85rem;
+    transition: background-color 0.2s;
+}
+
+.concert:hover {
+    background-color: color-mix(in srgb, var(--rose) 4%, transparent);
+}
+
+.concert time {
+    flex: 0 0 auto;
+    font-weight: 400;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.concert .lieu {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.concert .ville {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sep-icon {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+}
+
+/* Concerts passés : cachés tant qu'on n'a pas cliqué sur le bouton + (js/index.js ajoute la classe "visible") */
+.concerts-passes-bloc {
+    display: none;
+}
+
+.concerts-passes-bloc.visible {
+    display: block;
+}
+
+.concerts-separateur {
+    height: 0;
+    margin: 30px 0 20px;
+    border: 0;
+    border-top: 1px solid var(--rose);
+}
+
+@media (min-width: 601px) {
+    /* Largeurs minimales identiques pour "à venir" et "passés" : les deux listes restent alignées entre elles */
+    #concerts-avenir,
+    #concerts-passes {
+        display: grid;
+        grid-template-columns: minmax(13rem, auto) auto minmax(0, 1fr) auto minmax(14rem, auto);
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .concert {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        column-gap: 10px;
+        padding: 12px 15px;
+        font-size: 1.2rem;
+    }
+
+    .concert .lieu {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sep-icon {
+        width: 20px;
+        height: 20px;
+        margin: 0 2px;
+    }
+}
+
+.footer {
+    background-color: var(--noir);
+    padding: 30px 0;
+    border-top: 1px solid var(--rose);
+    color: var(--gris-clair);
+    font-style: italic;
+}
+
+.footer .wrap {
+    text-align: center;
+}
+
+.copyright .accent {
+    font-style: italic;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE TABLETTE (<= 992px)
+   ═══════════════════════════════════════════ */
+@media (max-width: 992px) {
+    .page-container {
+        flex-direction: column;
+        padding-top: 20px;
+    }
+
+    .main-column,
+    .sidebar-column {
+        width: 100%;
+        max-width: 100%;
+        flex: none;
+    }
+
+    .sticky-player {
+        position: static;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-photo {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    /* Le bouton '+' s'affiche uniquement sur tablette / mobile */
+    #bio-toggle {
+        display: inline-flex;
+    }
+
+    /* La suite de la bio est masquée par défaut sur mobile/tablette */
+    .bio-suite {
+        display: none;
+    }
+
+    /* Dépliage au clic via le JS */
+    .bio-suite.visible {
+        display: block;
+    }
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE MOBILE (<= 600px)
+   ═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+    body {
+        padding-top: 100px;
+    }
+
+    .header {
+        padding: 10px 0 5px 0;
+    }
+
+    .header-logo img {
+        height: 45px;
+        margin-bottom: 15px;
+    }
+
+    .hero-social {
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .hero-social a {
+        width: 26px;
+        height: 26px;
+    }
+
+    .titre,
+    .titre2 {
+        font-size: 1.7rem;
+        gap: 12px;
+    }
+
+    .titre2 {
+        justify-content: flex-start;
+    }
+
+    .bio-content p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .player .tracklist li em,
+    .player .tracklist li.active {
+        font-weight: 400;
+    }
+
+    .footer {
+        font-size: 0.8rem;
+    }
+}
