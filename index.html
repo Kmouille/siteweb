@@ -214,11 +214,12 @@
             <h2 class="sr-only" id="player-heading">Écouter la musique</h2>
             <div class="sticky-player">
                 <div class="player" id="player">
-                    <!-- Boutons de choix de l'album : ajoutés par js/player.js quand content/player.json a plusieurs albums -->
-                    <div class="player-albums" id="player-albums" role="group" aria-label="Choisir l'album"></div>
                     <div class="cover">
                         <img id="player-cover" alt="" width="700" height="700" decoding="async">
                     </div>
+
+                    <!-- Points de choix de l'album : ajoutés par js/player.js quand content/player.json a plusieurs albums -->
+                    <div class="slider__indicators player-albums" id="player-albums" role="group" aria-label="Choisir l'album"></div>
 
                     <audio id="audioPlayer" preload="metadata"></audio>
 

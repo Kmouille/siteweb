@@ -5,7 +5,7 @@
 //   cover    image carrée de la pochette
 //   tracks   morceaux dans l'ordre d'écoute (la numérotation 01, 02... est automatique)
 //
-// Avec plusieurs albums, des boutons au-dessus de la pochette permettent d'en changer (un seul album : aucun bouton).
+// Avec plusieurs albums, des points sous la pochette (comme ceux du carrousel de photos) permettent d'en changer (un seul album : aucun point).
 //
 // Les boutons, la barre de position et le volume sont dans index.html et stylés dans home.css.
 // L'élément <audio> ne sert que de moteur : ses commandes natives sont masquées.
@@ -190,7 +190,9 @@
             cover.alt = `Pochette : ${album.title} - Rosacanine`;
             byId('player-heading').textContent = `Écouter : ${album.title}`;
             [...albumButtons.children].forEach((button) => {
-                button.setAttribute('aria-pressed', String(button.dataset.albumId === album.id));
+                const isShown = button.dataset.albumId === album.id;
+                button.classList.toggle('active', isShown);
+                button.setAttribute('aria-pressed', String(isShown));
             });
 
             list.textContent = '';
@@ -215,13 +217,14 @@
             select(0, false);
         }
 
-        // Boutons de choix de l'album (seulement s'il y en a plusieurs)
+        // Points de choix de l'album, comme ceux du carrousel de photos (seulement s'il y a plusieurs albums)
         if (albumButtons && albums.length > 1) {
             albums.forEach((choice) => {
                 const button = document.createElement('button');
                 button.type = 'button';
+                button.className = 'indicator';
                 button.dataset.albumId = choice.id;
-                button.textContent = choice.title;
+                button.setAttribute('aria-label', `Album ${choice.title}`);
                 button.addEventListener('click', () => {
                     if (choice !== album) showAlbum(choice);
                 });
