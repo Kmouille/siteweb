@@ -17,7 +17,6 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 - Optional: a "Photos HD" download list using the files in `images/hd/` (press kits usually offer one).
 
 ## Repositories and deployment
-- Archive `data`, `ep` and `Test-Site` on GitHub and unpublish their Pages (nothing in this repository depends on them).
 - Preview environment (Netlify or Cloudflare Pages) and a protected `main` branch with pull requests.
 
 ## Legal and privacy
