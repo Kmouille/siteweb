@@ -22,7 +22,7 @@ images (JPEG, because Facebook and WhatsApp do not read WebP reliably). Original
 Names: lowercase, no spaces, no accents.
 
 ## `images/hd/`
-Covers of both EPs, band photos and the home portrait, 12.7 MB in total, never loaded by the pages. Delete the ones
+The "Une place" cover, band photos and the home portraits, about 11 MB in total, never loaded by the pages. Delete the ones
 you do not want to keep: Git history still has them. A "Photos HD" download list is a possible follow-up
 (see `docs/BACKLOG.md`).
 

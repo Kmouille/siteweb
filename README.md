@@ -73,7 +73,7 @@ Ouvrir http://localhost:8000 (arrêt : `Ctrl+C`). Ne pas ouvrir `index.html` par
 Le site tient sur une seule page. `serve.py` (et non `python -m http.server`) permet de se positionner dans un morceau.
 Alternative : extension VS Code "Live Server" (port 5501 déjà réglé).
 
-À contrôler : concerts et bio affichés, bouton **+** de la bio (téléphone) et des concerts passés, vidéos, lecteur audio (clic sur un titre, barre de position), console (F12) sans erreur rouge.
+À contrôler : concerts et bio affichés, bouton **+** de la bio (téléphone) et des concerts passés, vidéos, carrousel Photos, lecteur audio (clic sur un titre, barre de position), logos des plateformes, console (F12) sans erreur rouge.
 
 ## 3. Mettre en ligne
 

@@ -1,5 +1,5 @@
-/* Base commune à toutes les pages : couleurs, remise à zéro, fond noir, police, accessibilité.
-   Chaque page charge ce fichier, puis fonts.css, puis home.css.
+/* Base du site : couleurs, remise à zéro, fond noir, police, accessibilité.
+   index.html charge ce fichier, puis fonts.css, puis home.css.
 
    Points de rupture utilisés dans le site : 992 px (tablette) et 600 px (téléphone), plus 400 px pour le lecteur.
    Les feuilles sont écrites pour grand écran, les @media (max-width: ...) ne contiennent que les différences.

@@ -1,4 +1,4 @@
-// Google Analytics : l'identifiant n'est écrit qu'ici, toutes les pages chargent ce fichier.
+// Google Analytics : l'identifiant n'est écrit qu'ici.
 (() => {
     const measurementId = 'G-91H8NZ161R';
 

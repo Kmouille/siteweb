@@ -1,8 +1,8 @@
 """Serveur local du site : python3 serve.py [port]   (Windows : py serve.py [port])
 
 Remplace `python -m http.server`, qui ne gère pas les requêtes "Range" : sans elles, la barre de lecture
-du lecteur audio ne permet pas de se positionner dans un morceau. Comme GitHub Pages, ce serveur
-accepte aussi /musique pour musique.html, et ne garde rien en cache (une modification se voit tout de suite).
+du lecteur audio ne permet pas de se positionner dans un morceau. Ce serveur ne garde aussi rien en cache
+(une modification se voit tout de suite).
 """
 import os
 import re
@@ -17,9 +17,6 @@ class SiteHandler(SimpleHTTPRequestHandler):
         self.byte_range = None
         path_only = self.path.split('?', 1)[0]
         file_path = self.translate_path(path_only)
-        if not os.path.exists(file_path) and os.path.isfile(file_path + '.html'):
-            self.path = path_only + '.html'
-            file_path += '.html'
 
         range_header = self.headers.get('Range')
         match = re.fullmatch(r'bytes=(\d*)-(\d*)', (range_header or '').strip())
