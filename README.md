@@ -6,6 +6,8 @@ https://rosacanine.fr · site statique (HTML, CSS, JavaScript), sans build. Audi
 
 ### Concerts : `content/concerts.json`
 
+Les concerts des années précédentes sont dans `content/concerts-archive.json` (même format, non proposé dans le CMS). Une fois par an, y déplacer les concerts de l'année écoulée. Le site lit les deux fichiers.
+
 Une ligne par concert :
 
 ```json
@@ -13,7 +15,7 @@ Une ligne par concert :
 ```
 
 - `date` : **AAAA-MM-JJ**. `endDate` (facultatif) : dernier jour d'une résidence. `city` peut être vide (`""`).
-- Pas de tri ni de déplacement à faire : le site classe "à venir" et "passés" avec la date du jour.
+- Pas de tri à faire : le site classe "à venir" et "passés" avec la date du jour.
 - JSON : guillemets droits `"`, virgule à la fin de chaque ligne **sauf la dernière**.
 
 ### Bio : `content/bio.json`
