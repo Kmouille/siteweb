@@ -1,4 +1,5 @@
-// Carrousel de photos de la page d'accueil : la liste des photos est dans content/photos.json (ordre d'affichage).
+// Carrousel de photos de la page d'accueil : la liste des photos est dans content/photos.json (ordre d'affichage),
+// une entrée par photo : { "src": chemin de l'image, "alt": description facultative }.
 (() => {
     const slider = document.querySelector('.slider');
     const dots = document.getElementById('photo-dots');
@@ -30,8 +31,8 @@
         photoCount = photos.length;
         photos.forEach((photo, index) => {
             const image = document.createElement('img');
-            image.src = photo;
-            image.alt = `Photo ${index + 1} sur ${photoCount} du groupe Rosacanine`;
+            image.src = photo.src;
+            image.alt = photo.alt || `Photo ${index + 1} sur ${photoCount} du groupe Rosacanine`;
             // Le carrousel est en bas de page : les photos ne se chargent que lorsqu'on s'en approche.
             image.loading = 'lazy';
             image.width = 1600;
@@ -62,6 +63,7 @@
         })
         .then((photos) => {
             if (!Array.isArray(photos) || photos.length === 0) throw new Error('content/photos.json est vide');
+            if (!photos.every((photo) => photo && typeof photo.src === 'string')) throw new Error('content/photos.json : chaque photo doit avoir un "src"');
             buildCarousel(photos);
         })
         .catch((error) => console.error('Carrousel indisponible', error));
