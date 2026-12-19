@@ -80,7 +80,7 @@ test('content/photos.json liste des photos qui existent', () => {
 });
 
 // ─── Lecteur : content/player.json ───
-const { isValidAlbum, pickAlbum, formatTrackNumber, formatTime, downloadName } = require('../js/player.js');
+const { isValidAlbum, validAlbums, pickAlbum, formatTrackNumber, formatTime, downloadName } = require('../js/player.js');
 const player = JSON.parse(fs.readFileSync(path.join(root, 'content/player.json'), 'utf8'));
 
 test('chaque album du lecteur est valide', () => {
@@ -174,4 +174,12 @@ test("index.html ne pointe vers aucun fichier local manquant", () => {
     const links = [...html.matchAll(/(?:src|href|srcset)="([^"#:]+)"/g)].map((match) => match[1]);
     assert.ok(links.length > 0);
     links.forEach((link) => assert.ok(fs.existsSync(path.join(root, link)), `fichier introuvable : ${link}`));
+});
+
+test('validAlbums garde les albums valides, dans l\'ordre du fichier', () => {
+    const valid = (id) => ({ id, title: id, cover: 'c.webp', tracks: [{ title: 't', file: 't.mp3' }] });
+    const albums = [valid('a'), { id: 'cassé' }, valid('b')];
+    assert.deepStrictEqual(validAlbums({ albums }).map((album) => album.id), ['a', 'b']);
+    assert.deepStrictEqual(validAlbums({}), []);
+    assert.deepStrictEqual(validAlbums(null), []);
 });

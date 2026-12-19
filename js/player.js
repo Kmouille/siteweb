@@ -1,9 +1,11 @@
 // Lecteur audio : l'album affiché, sa pochette et ses morceaux sont dans content/player.json.
 //
 // Format : { "active": "id-de-l-album", "albums": [ { "id", "title", "cover", "tracks": [ { "title", "file" } ] } ] }
-//   active   id de l'album affiché sur le site
+//   active   id de l'album affiché à l'ouverture de la page
 //   cover    image carrée de la pochette
 //   tracks   morceaux dans l'ordre d'écoute (la numérotation 01, 02... est automatique)
+//
+// Avec plusieurs albums, des boutons au-dessus de la pochette permettent d'en changer (un seul album : aucun bouton).
 //
 // Les boutons, la barre de position et le volume sont dans index.html et stylés dans home.css.
 // L'élément <audio> ne sert que de moteur : ses commandes natives sont masquées.
@@ -19,9 +21,14 @@
                 && typeof track.file === 'string' && track.file !== '');
     }
 
-    // Album actif, ou le premier album valide si "active" est absent ou inconnu.
+    // Les albums valides, dans l'ordre du fichier.
+    function validAlbums(config) {
+        return (config && Array.isArray(config.albums) ? config.albums : []).filter(isValidAlbum);
+    }
+
+    // Album affiché à l'ouverture : l'album "active", ou le premier album valide si "active" est absent ou inconnu.
     function pickAlbum(config) {
-        const albums = (config && Array.isArray(config.albums) ? config.albums : []).filter(isValidAlbum);
+        const albums = validAlbums(config);
         return albums.find((album) => album.id === config.active) || albums[0] || null;
     }
 
@@ -43,7 +50,7 @@
     }
 
     if (typeof module !== 'undefined') {
-        module.exports = { isValidAlbum, pickAlbum, formatTrackNumber, formatTime, downloadName };
+        module.exports = { isValidAlbum, validAlbums, pickAlbum, formatTrackNumber, formatTime, downloadName };
     }
     if (typeof document === 'undefined') return;
 
@@ -127,10 +134,13 @@
         });
     }
 
-    function buildPlayer(album) {
+    // Les boutons, le volume et le menu sont branchés une seule fois. Seuls la pochette, la liste des morceaux
+    // et le morceau en cours changent quand on passe d'un album à l'autre (showAlbum).
+    function buildPlayer(albums, firstAlbum) {
         const cover = byId('player-cover');
         const audio = byId('audioPlayer');
         const list = byId('trackList');
+        const albumButtons = byId('player-albums');
         const playButton = byId('player-play');
         const previousButton = byId('player-prev');
         const nextButton = byId('player-next');
@@ -140,31 +150,15 @@
         const downloadLink = byId('player-download');
         if (!cover || !audio || !list || !playButton || !seek) return;
 
-        cover.src = album.cover;
-        cover.alt = `Pochette : ${album.title} - Rosacanine`;
-        byId('player-heading').textContent = `Écouter : ${album.title}`;
-
+        let album = firstAlbum;
         let currentIndex = 0;
+        let items = [];
 
-        // Liste des morceaux : un bouton par titre (utilisable au clavier)
-        const items = album.tracks.map((track, index) => {
-            const number = document.createElement('em');
-            number.textContent = formatTrackNumber(index);
-            const dash = document.createElement('span');
-            dash.textContent = '-';
-            const title = document.createElement('span');
-            title.textContent = track.title;
-
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.append(number, dash, title);
-            button.addEventListener('click', () => select(index, true));
-
-            const item = document.createElement('li');
-            item.appendChild(button);
-            list.appendChild(item);
-            return item;
-        });
+        // Aspect du bouton lecture/pause
+        function showPlayState(isPlaying) {
+            playButton.classList.toggle('is-playing', isPlaying);
+            playButton.setAttribute('aria-label', isPlaying ? 'Pause' : 'Lecture');
+        }
 
         function select(index, shouldPlay) {
             currentIndex = index;
@@ -186,18 +180,61 @@
             if (shouldPlay) playSafely(audio);
         }
 
+        // Affiche un album : pochette, liste des morceaux (un bouton par titre, utilisable au clavier), premier morceau prêt.
+        // La lecture en cours est arrêtée.
+        function showAlbum(newAlbum) {
+            audio.pause();
+            showPlayState(false); // changer la source juste après annule l'événement "pause" : on met le bouton à jour ici
+            album = newAlbum;
+            cover.src = album.cover;
+            cover.alt = `Pochette : ${album.title} - Rosacanine`;
+            byId('player-heading').textContent = `Écouter : ${album.title}`;
+            [...albumButtons.children].forEach((button) => {
+                button.setAttribute('aria-pressed', String(button.dataset.albumId === album.id));
+            });
+
+            list.textContent = '';
+            items = album.tracks.map((track, index) => {
+                const number = document.createElement('em');
+                number.textContent = formatTrackNumber(index);
+                const dash = document.createElement('span');
+                dash.textContent = '-';
+                const title = document.createElement('span');
+                title.textContent = track.title;
+
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.append(number, dash, title);
+                button.addEventListener('click', () => select(index, true));
+
+                const item = document.createElement('li');
+                item.appendChild(button);
+                list.appendChild(item);
+                return item;
+            });
+            select(0, false);
+        }
+
+        // Boutons de choix de l'album (seulement s'il y en a plusieurs)
+        if (albumButtons && albums.length > 1) {
+            albums.forEach((choice) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.dataset.albumId = choice.id;
+                button.textContent = choice.title;
+                button.addEventListener('click', () => {
+                    if (choice !== album) showAlbum(choice);
+                });
+                albumButtons.appendChild(button);
+            });
+        }
+
         // Lecture, pause, précédent, suivant
         playButton.addEventListener('click', () => {
             if (audio.paused) playSafely(audio); else audio.pause();
         });
-        audio.addEventListener('play', () => {
-            playButton.classList.add('is-playing');
-            playButton.setAttribute('aria-label', 'Pause');
-        });
-        audio.addEventListener('pause', () => {
-            playButton.classList.remove('is-playing');
-            playButton.setAttribute('aria-label', 'Lecture');
-        });
+        audio.addEventListener('play', () => showPlayState(true));
+        audio.addEventListener('pause', () => showPlayState(false));
         previousButton.addEventListener('click', () => {
             // Comme sur la plupart des lecteurs : après 3 secondes, un clic recommence le morceau.
             if (audio.currentTime > 3 || currentIndex === 0) audio.currentTime = 0;
@@ -237,7 +274,7 @@
             nexttrack: () => nextButton.click()
         });
 
-        select(0, false);
+        showAlbum(firstAlbum);
     }
 
     fetch('content/player.json')
@@ -248,7 +285,7 @@
         .then((config) => {
             const album = pickAlbum(config);
             if (!album) throw new Error('Aucun album valide dans content/player.json');
-            buildPlayer(album);
+            buildPlayer(validAlbums(config), album);
         })
         .catch((error) => {
             console.error('Lecteur indisponible', error);

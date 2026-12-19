@@ -42,7 +42,8 @@ Une ligne par concert :
 
 - `tracks` : les morceaux **dans l'ordre d'écoute** (la numérotation 01, 02... est automatique).
 - `cover` : image carrée de la pochette. `file` : le MP3, à déposer dans `media/music/` (noms en minuscules, sans espace ni accent).
-- `active` : l'`id` de l'album affiché. Pour proposer un autre EP : ajouter un bloc dans `albums`, puis changer `active`.
+- `albums` : un bloc par EP. Dès qu'il y en a plusieurs, des boutons (dans l'ordre de la liste) apparaissent au-dessus de la pochette pour changer d'album. Un seul album : pas de bouton.
+- `active` : l'`id` de l'album affiché à l'ouverture de la page.
 
 ### Liens des plateformes d'écoute
 

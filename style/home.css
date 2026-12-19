@@ -257,6 +257,42 @@ a:hover {
     gap: 15px;
 }
 
+/* Choix de l'album : une rangée de boutons au-dessus de la pochette (vide, donc cachée, avec un seul album) */
+.player .player-albums {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.player .player-albums:empty {
+    display: none;
+}
+
+.player .player-albums button {
+    min-height: 32px;
+    padding: 4px 14px;
+    border: 1px solid var(--bordure-forte);
+    border-radius: 999px;
+    background: none;
+    color: var(--gris-clair);
+    font: inherit;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.player .player-albums button:hover {
+    color: var(--blanc);
+    border-color: var(--gris-moyen);
+}
+
+/* Album affiché : même rose que le morceau en cours */
+.player .player-albums button[aria-pressed="true"] {
+    color: var(--rose);
+    border-color: var(--rose);
+    background-color: color-mix(in srgb, var(--rose) 15%, transparent);
+}
+
 .player .cover {
     width: 100%;
     max-width: 220px;

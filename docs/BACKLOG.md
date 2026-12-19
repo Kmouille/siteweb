@@ -3,10 +3,9 @@
 Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 
 ## Player
-- **Album switcher for visitors.** `content/player.json` already accepts several albums; the page only shows the one named
-  in `active`. Add a small selector (tabs or buttons under the cover) that rebuilds cover and tracklist.
 - **Real "D'un trait" MP3s.** `content/player.json` has a placeholder "D'un trait" album (cover in place) that reuses the
-  five "Une place" MP3s. Replace the `file` entries with the real tracks, in `media/music/`.
+  five "Une place" MP3s. Replace the `file` entries with the real tracks, in `media/music/`. Until then, do not publish the
+  block: with two albums the visitors get the switch buttons and would hear "Une place" under the "D'un trait" cover.
 - **MP3 at 320 kbps** if the WAV masters are found (current files are 160 kbps).
 
 ## Content editing
