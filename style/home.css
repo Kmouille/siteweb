@@ -756,12 +756,12 @@ a:hover {
     }
 }
 
-/* Toutes les photos au format 4/3 : la photo 16/9 est recadrée sur les côtés au lieu d'être déformée */
+/* Cadre 4/3 pour toutes les photos : une photo d'un autre format s'affiche en entier, avec des bandes noires autour */
 .slide {
     flex: none;
     width: 100%;
     aspect-ratio: 4 / 3;
-    object-fit: cover;
+    object-fit: contain;
     scroll-snap-align: start;
 }
 

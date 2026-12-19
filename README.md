@@ -30,7 +30,7 @@ Une ligne par concert :
     {
       "id": "une-place",
       "title": "Une place",
-      "cover": "images/photos/RC-pochette-2em.png",
+      "cover": "images/photos/pochette-une-place.webp",
       "tracks": [
         { "title": "Réponds-moi", "file": "media/music/reponds-moi.mp3" },
         { "title": "Des yeux", "file": "media/music/des-yeux.mp3" }
@@ -51,8 +51,8 @@ Sous le lecteur, dans `index.html`, bloc `<nav class="plateformes">` : une ligne
 
 ### Photos du carrousel (section Photos) : `content/photos.json`
 
-Une liste de chemins d'images, dans l'ordre d'affichage : `"images/photos/RC-E.png",` (virgule à la fin de chaque ligne sauf la dernière).
-Déposer la photo dans `images/photos/`, puis l'ajouter à la liste.
+Une ligne par photo, dans l'ordre d'affichage : `{ "src": "images/photos/rc-e.webp", "alt": "" },` (`alt` : description lue par les lecteurs d'écran, facultative ; virgule à la fin de chaque ligne sauf la dernière).
+Déposer la photo dans `images/photos/`, puis l'ajouter à la liste. La photo s'affiche en entier, quel que soit son format.
 
 ### Vérifier (facultatif, Node.js 20 ou plus)
 

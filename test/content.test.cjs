@@ -76,7 +76,11 @@ test('content/bio.json contient les deux blocs de texte', () => {
 test('content/photos.json liste des photos qui existent', () => {
     const photos = JSON.parse(fs.readFileSync(path.join(root, 'content/photos.json'), 'utf8'));
     assert.ok(Array.isArray(photos) && photos.length > 0, 'liste de photos vide');
-    photos.forEach((photo) => assert.ok(fs.existsSync(path.join(root, photo)), `photo introuvable : ${photo}`));
+    photos.forEach((photo) => {
+        assert.strictEqual(typeof photo.src, 'string', `photo sans "src" : ${JSON.stringify(photo)}`);
+        assert.ok(fs.existsSync(path.join(root, photo.src)), `photo introuvable : ${photo.src}`);
+        assert.ok(photo.alt === undefined || typeof photo.alt === 'string', `"alt" doit être un texte : ${photo.src}`);
+    });
 });
 
 // ─── Lecteur : content/player.json ───

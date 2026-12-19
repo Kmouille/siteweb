@@ -1,18 +1,18 @@
 # Essai Pages CMS (copie Kmouille/siteweb, branche cms-test). Non destiné au dépôt Rosacanine tant que l'essai n'est pas concluant.
-# Les formulaires reprennent la forme actuelle des fichiers de content/, sauf photos-objets (forme cible à tester).
+# Test : les chemins écrits par le CMS (output) sans barre oblique au début, comme dans le reste du site.
 
 media:
   - name: photos
     label: Photos et pochettes
     input: images/photos
-    output: /images/photos
+    output: images/photos
     extensions: [webp, jpg, jpeg, png]
     maxsize: 1MB
     rename: safe
   - name: music
     label: Morceaux (MP3)
     input: media/music
-    output: /media/music
+    output: media/music
     extensions: [mp3]
     maxsize: 20MB
     rename: safe
@@ -94,15 +94,10 @@ content:
                 required: true
                 options: { media: music }
 
-  - name: photos-brut
-    label: Photos du carrousel (fichier actuel, liste de chemins)
+  - name: photos
+    label: Photos du carrousel
     type: file
     path: content/photos.json
-
-  - name: photos-objets
-    label: Photos du carrousel (forme cible à tester)
-    type: file
-    path: content/photos-test.json
     list: true
     fields:
       - name: src
@@ -113,3 +108,4 @@ content:
       - name: alt
         label: Description (lue par les lecteurs d'écran)
         type: string
+        description: Facultatif
