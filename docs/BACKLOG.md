@@ -27,7 +27,7 @@ Ideas and postponed work. Done items are removed. Context is in `docs/AUDIT.md`.
 ## Press kit
 - The `/epk` and `/musique` pages were removed (photos and platform links now live on the home page). Their press bio, booking contact and PDF links are gone; Git history has them (`git show 3b82d5e:epk.html`).
 - If a press kit comes back: `RC_Presentation.pdf` and `RC_plan_scene_fiche_tech.pdf` never existed in the repository.
-- Old addresses `/epk` and `/musique` now give a 404; add a redirect page if external links still use them.
+- `epk.html` and `musique.html` are only redirects to the home page. Delete them once no external link uses `/epk` or `/musique`.
 
 ## CSS and code
 - Optional GitHub Action running `node --test test/` on each push.

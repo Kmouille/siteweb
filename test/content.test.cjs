@@ -160,6 +160,15 @@ test('aucun tiret long (cadratin ou demi-cadratin) dans le site', () => {
     });
 });
 
+test('les anciennes adresses /epk et /musique renvoient vers une ancre qui existe sur l\'accueil', () => {
+    const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    ['epk', 'musique'].forEach((page) => {
+        const redirect = fs.readFileSync(path.join(root, `${page}.html`), 'utf8');
+        const anchor = redirect.match(/url=\.\/#([\w-]+)"/)[1];
+        assert.ok(home.includes(`id="${anchor}"`), `${page}.html renvoie vers #${anchor}, absent de index.html`);
+    });
+});
+
 test("index.html ne pointe vers aucun fichier local manquant", () => {
     const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
     const links = [...html.matchAll(/(?:src|href|srcset)="([^"#:]+)"/g)].map((match) => match[1]);

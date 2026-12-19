@@ -81,6 +81,10 @@ Alternative : extension VS Code "Live Server" (port 5501 déjà réglé).
 (suivi : onglet **Actions**). Cache : jusqu'à 10 minutes, `Ctrl+F5` pour forcer.
 Domaine chez IONOS (DNS), site chez GitHub Pages. Ne jamais supprimer le fichier `CNAME`.
 
+## Anciennes adresses
+
+`epk.html` et `musique.html` ne sont que des redirections vers l'accueil (`#photos`, `#musique`), pour les liens déjà publiés. À supprimer quand plus personne n'y renvoie.
+
 ## Dépannage
 
 | Symptôme | Solution |
